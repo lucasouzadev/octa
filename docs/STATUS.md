@@ -1,6 +1,6 @@
 # STATUS — what is actionable now
 
-Updated 2026-11-21 (checked against GitHub: every PR #1–#36 is merged). Progress only — the product is defined in `docs/product/SPEC.md`.
+Updated 2026-11-21 (checked against GitHub: every PR #1–#36 is merged). Note 2026-12-07: main CI is green again (the `fix/restore-pwa-config` fix is in main: `serviceWorker` and `paths.relative` are back in `vite.config.ts`); the red-CI line under Pendências is history. Progress only — the product is defined in `docs/product/SPEC.md`.
 
 | Slice | Scope (SPEC §8) | State |
 |---|---|---|
@@ -15,7 +15,7 @@ Updated 2026-11-21 (checked against GitHub: every PR #1–#36 is merged). Progre
 - PR 2 (next): installable PWA, share target, offline shell, provisional icon. PR 3: CI workflow + CSP. No `VITE_API_BASE` work (owner).
 
 ## Pendências (2026-11-21)
-- Main CI: red until the fix on `fix/restore-pwa-config` is merged (R7 offline shell, 3 viewports). `qa2.e2e.ts:299` is a known flake on the same run.
+- Main CI: RESOLVED 2026-12-07 (was red until the fix on `fix/restore-pwa-config` was merged) (R7 offline shell, 3 viewports). `qa2.e2e.ts:299` is a known flake on the same run.
 - Owner: final app icon (the current one is provisional); Render Health Check Path `/healthz`; `VITE_API_BASE` for Vercel previews (still unset, out of slice 4); home card "Continuar assistindo".
 - Still to prove: rate-limit client IP header from a 4G phone before fixing `CLIENT_IP_HEADER`; embeds of YouTube/TikTok/Instagram under the CSP; Vercel headers on a real deploy; install prompt and share target on Android; the service worker update across two real deploys; iPhone/iPad checks of slices 2c–3e and QA rounds 1–3.
 - Test debt: fixed `checkedAt` dates in `stacks` and `sources` fixtures; `enrich.e2e`, `transitions:46`, `monitors:104` flake under load.
