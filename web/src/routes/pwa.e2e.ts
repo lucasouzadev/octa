@@ -82,9 +82,41 @@ test.describe('R7 offline shell', () => {
 		expect(stored).toContain(origin + '/');
 	});
 
-	test('a new build replaces the old cache instead of piling up', async ({ page }) => {
+	test('a new shell removes only its old caches and preserves the saved library', async ({ page }) => {
+		// Seed an earlier shell from an origin page that does not register a worker.
+		await page.goto('/manifest.webmanifest');
+		await page.evaluate(async () => {
+			await caches.open('octa-shell-prior-build');
+			await caches.open('unrelated-feature');
+			await new Promise<void>((resolve, reject) => {
+				const open = indexedDB.open('octa', 1);
+				open.onupgradeneeded = () => {
+					const videos = open.result.createObjectStore('videos', { keyPath: 'id' });
+					videos.createIndex('canonicalUrl', 'canonicalUrl', { unique: true });
+					videos.createIndex('createdAt', 'createdAt');
+				};
+				open.onerror = () => reject(open.error);
+				open.onsuccess = () => {
+					const db = open.result;
+					const tx = db.transaction('videos', 'readwrite');
+					tx.objectStore('videos').put({
+						id: 'old-video', url: 'https://example.com/keep.mp4', canonicalUrl: 'https://example.com/keep.mp4',
+						source: 'direct', kind: 'video', embed: { type: 'video', src: 'https://example.com/keep.mp4', aspect: '16:9' },
+						title: 'Preservado', health: 'unknown', deadStreak: 0, favorite: true,
+						createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), checkedAt: new Date().toISOString()
+					});
+					tx.oncomplete = () => { db.close(); resolve(); };
+					tx.onerror = () => reject(tx.error);
+				};
+			});
+		});
 		await controlled(page);
 		const names = await page.evaluate(() => caches.keys());
 		expect(names.filter((n) => n.startsWith('octa-shell-'))).toHaveLength(1);
+		expect(names).not.toContain('octa-shell-prior-build');
+		expect(names).toContain('unrelated-feature');
+		await expect(page.locator('[data-collection="favoritos"]')).toBeVisible();
+		await page.goto('/c/favoritos');
+		await expect(page.getByText('Preservado', { exact: true })).toBeVisible();
 	});
 });

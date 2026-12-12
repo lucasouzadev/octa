@@ -61,6 +61,23 @@ describe('buildBackup / parseBackup', () => {
 		expect(parseBackup(' '.repeat(11 * 1024 * 1024))).toEqual({ ok: false, error: 'too_big' });
 	});
 
+	it('measures non-ASCII backups in bytes, like the file picker does', () => {
+		const text = JSON.stringify({ ...buildBackup([], [], NOW), comment: '多'.repeat(4 * 1024 * 1024) });
+		expect(text.length).toBeLessThan(10 * 1024 * 1024);
+		expect(parseBackup(text)).toEqual({ ok: false, error: 'too_big' });
+	});
+
+	it('refuses invalid schema numbers rather than importing them as schema 1', () => {
+		for (const schema of [-1, 0, 0.5]) {
+			expect(parseBackup(JSON.stringify({ ...buildBackup([], [], NOW), schema }))).toEqual({ ok: false, error: 'not_octa' });
+		}
+	});
+
+	it('refuses an over-capacity backup instead of silently truncating its collections', () => {
+		const text = JSON.stringify({ ...buildBackup([], [], NOW), collections: Array(2001).fill(col('c', 'Coleção', [])) });
+		expect(parseBackup(text)).toEqual({ ok: false, error: 'too_big' });
+	});
+
 	it('never trusts the embed in the file: it is rebuilt from the link', () => {
 		const evil = { ...video(1), embed: { type: 'iframe', src: 'https://evil.example/x', aspect: '16:9' } };
 		const parsed = parseBackup(JSON.stringify({ ...buildBackup([], [], NOW), videos: [evil] }));

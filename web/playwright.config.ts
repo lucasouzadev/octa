@@ -8,7 +8,11 @@ export default defineConfig({
 	workers: process.env.CI ? 2 : undefined,
 	reporter: [['list'], ['junit', { outputFile: 'test-results/junit.xml' }]],
 	// Service workers are blocked so page.route keeps seeing every request; pwa.e2e.ts opts in.
-	use: { baseURL: 'http://localhost:4173', serviceWorkers: 'block', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
+	use: {
+		baseURL: 'http://localhost:4173', serviceWorkers: 'block', trace: 'retain-on-failure', screenshot: 'only-on-failure',
+		// Reuse a locally installed Chromium when the Playwright CDN is unavailable.
+		...(process.env.CHROME_PATH ? { launchOptions: { executablePath: process.env.CHROME_PATH } } : {})
+	},
 	projects: [
 		{ name: 'phone', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, hasTouch: true } },
 		{ name: 'tablet', use: { ...devices['Desktop Chrome'], viewport: { width: 834, height: 1194 }, hasTouch: true } },

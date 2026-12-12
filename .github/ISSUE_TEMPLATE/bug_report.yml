@@ -1,0 +1,38 @@
+name: Relatar um problema
+description: Conte o que aconteceu e como reproduzir no octa.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Não inclua biblioteca exportada, links privados, tokens ou credenciais. Para vulnerabilidades, use o relato privado quando disponível."
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir
+      description: Passos mínimos, resultado esperado e o que aconteceu.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Aparelho e navegador
+      placeholder: "Ex.: Android 15, Chrome, app instalado ou aba normal"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Onde acontece?
+      options:
+        - Colar ou assistir a um link
+        - Biblioteca ou coleções
+        - Exportar ou importar
+        - Instalação ou offline
+        - Outro fluxo
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidência opcional
+      description: Captura, erro e versão/commit, sem dados pessoais. Informe a plataforma do vídeo se isso ajudar.

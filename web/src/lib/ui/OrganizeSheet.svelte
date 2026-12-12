@@ -70,6 +70,7 @@
 		{:else}
 			<button class="option" type="button" onclick={onexport}>Exportar biblioteca</button>
 			<button class="option" type="button" onclick={() => picker?.click()}>Importar arquivo</button>
+			<p class="note">Sua biblioteca fica neste navegador. Exporte uma cópia antes de limpar os dados ou trocar de aparelho. <a href="/help">Instalação e privacidade</a></p>
 			<input bind:this={picker} class="file" type="file" accept="application/json,.json" aria-label="Arquivo da biblioteca" onchange={picked} />
 			{#if tilt.supported}
 				<button
@@ -125,6 +126,7 @@
 		color: var(--color-muted-on-dark);
 		font-size: var(--size-meta);
 	}
+	.note a { color: inherit; text-underline-offset: 3px; }
 
 	.group {
 		display: flex;

@@ -117,17 +117,18 @@ const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCas
 
 /** Reads a backup file's text. Anything wrong with a single item drops that item, not the file. */
 export function parseBackup(text: string, now = new Date().toISOString()): ParsedBackup {
-	if (text.length > BACKUP_MAX_BYTES) return { ok: false, error: 'too_big' };
+	if (text.length > BACKUP_MAX_BYTES || new TextEncoder().encode(text).byteLength > BACKUP_MAX_BYTES) return { ok: false, error: 'too_big' };
 	let data: unknown;
 	try {
 		data = JSON.parse(text);
 	} catch {
 		return { ok: false, error: 'not_json' };
 	}
-	if (!isObj(data) || data.app !== BACKUP_APP || typeof data.schema !== 'number' || !Array.isArray(data.videos) || !Array.isArray(data.collections)) {
+	if (!isObj(data) || data.app !== BACKUP_APP || typeof data.schema !== 'number' || !Number.isInteger(data.schema) || data.schema < 1 || !Array.isArray(data.videos) || !Array.isArray(data.collections)) {
 		return { ok: false, error: 'not_octa' };
 	}
 	if (data.schema > BACKUP_SCHEMA) return { ok: false, error: 'newer_schema' };
+	if (data.videos.length > MAX_VIDEOS || data.collections.length > MAX_COLLECTIONS) return { ok: false, error: 'too_big' };
 
 	let dropped = 0;
 	const videos: Video[] = [];

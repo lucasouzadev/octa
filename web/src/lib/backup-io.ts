@@ -1,5 +1,5 @@
 // The browser side of export/import: write the file, read the file. The rules are in backup.ts.
-import { backupFileName, parseBackup, type BackupError, type ImportSummary } from '#lib/backup.ts';
+import { BACKUP_MAX_BYTES, backupFileName, parseBackup, type BackupError, type ImportSummary } from '#lib/backup.ts';
 import { library } from '#lib/db/index.ts';
 
 export const BACKUP_ERROR_TEXT: Record<BackupError, string> = {
@@ -35,6 +35,7 @@ export async function exportLibrary(): Promise<void> {
 export type ImportResult = { ok: true; summary: ImportSummary; dropped: number } | { ok: false; error: BackupError };
 
 export async function importLibrary(file: File): Promise<ImportResult> {
+	if (file.size > BACKUP_MAX_BYTES) return { ok: false, error: 'too_big' };
 	const parsed = parseBackup(await file.text());
 	if (!parsed.ok) return parsed;
 	const summary = await (await library()).importBackup(parsed.backup);

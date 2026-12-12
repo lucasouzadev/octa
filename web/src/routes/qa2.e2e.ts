@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { fillField, mockNetwork, paste } from './e2e-helpers';
+import { fillField, mockNetwork, paste, readVideo } from './e2e-helpers';
 
 // QA round 2 (owner's iPhone, 2026-11-19, 13:18-13:20).
 const ORANGE = 'rgb(255, 106, 43)';
@@ -305,7 +305,7 @@ test.describe('R2.7 edit, rename, Assistidos, Favoritos', () => {
 		await page.getByRole('button', { name: 'Mais ações' }).click();
 		await page.getByRole('button', { name: 'Marcar como assistido' }).click();
 		await expect(page.getByRole('button', { name: 'Marcar como assistido' })).toHaveCount(0); // the write follows the sheet closing
-		await page.waitForTimeout(300);
+		await expect.poll(async () => (await readVideo(page)).watched).toBe(true);
 		await page.goto('/');
 		const card = page.locator('a.card[data-collection="assistidos"]');
 		await expect(card).toBeVisible();
@@ -322,7 +322,7 @@ test.describe('R2.7 edit, rename, Assistidos, Favoritos', () => {
 		await page.getByRole('button', { name: 'Mais ações' }).click();
 		await page.getByRole('button', { name: 'Desmarcar como assistido' }).click();
 		await expect(page.getByRole('button', { name: 'Desmarcar como assistido' })).toHaveCount(0);
-		await page.waitForTimeout(300);
+		await expect.poll(async () => (await readVideo(page)).watched).toBe(false);
 		await page.goto('/');
 		await expect(page.locator('a.card[data-collection="assistidos"]')).toHaveCount(0);
 	});
@@ -331,7 +331,7 @@ test.describe('R2.7 edit, rename, Assistidos, Favoritos', () => {
 		await seed(page);
 		await page.getByRole('button', { name: 'Curtir' }).click();
 		await expect(page.getByRole('button', { name: 'Curtir' })).toHaveAttribute('aria-pressed', 'true');
-		await page.waitForTimeout(300); // the IndexedDB write follows the state change
+		await expect.poll(async () => (await readVideo(page)).favorite).toBe(true);
 		await page.goto('/');
 		const card = page.locator('a.card[data-collection="favoritos"]');
 		await expect(card).toBeVisible();
