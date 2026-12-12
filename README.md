@@ -8,7 +8,7 @@
 
 **Cole um link, ganhe um player.** O octa é uma biblioteca de vídeos feita só de links: YouTube, Shorts, Reels, TikTok e arquivos de vídeo. Você organiza os links; os vídeos continuam nos players de origem. O app avisa quando um deles sai do ar.
 
-**Experimente:** https://web-chi-nine-h1xmk9enwg.vercel.app (instale como app pelo navegador do celular)
+**Experimente:** https://octa.ponto.club (instale como app pelo navegador do celular)
 
 **Quero usar:** [primeiros passos](#primeiros-passos) · [dados e privacidade](#dados-e-privacidade)
 **Quero explorar o código:** [guia de engenharia](docs/ENGINEERING.md) · [contribuir](CONTRIBUTING.md) · [validação atual](docs/MVP_STATUS.md)
