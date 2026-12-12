@@ -65,15 +65,21 @@ test('the monitors show the cover, not a flat grey', async ({ page }, testInfo) 
 	expect(strongest, testInfo.project.name).toBeGreaterThan(100);
 });
 
-test('reduced motion, a weak device and editing keep the CSS monitors', async ({ page }) => {
-	await seed(page); // 2 cores: not capable
+test('a weak device and editing keep the CSS monitors', async ({ page }) => {
+	// The runner may expose more than two cores. Model the device explicitly.
+	await page.addInitScript(() => {
+		Object.defineProperty(navigator, 'hardwareConcurrency', {
+			get: () => sessionStorage.getItem('octa-test-strong-device') === '1' ? 8 : 2
+		});
+	});
+	await seed(page);
 	await page.goto('/c/todos');
 	await expect(page.locator('a.screen').first()).toBeVisible();
 	await page.waitForTimeout(500);
 	await expect(page.locator('canvas')).toHaveCount(0);
 	await expect(page.locator('ul.videos.gl')).toHaveCount(0);
 
-	await strongDevice(page);
+	await page.evaluate(() => sessionStorage.setItem('octa-test-strong-device', '1'));
 	await page.reload();
 	await expect(page.locator('ul.videos.gl')).toHaveCount(1);
 	await page.getByRole('button', { name: 'Editar' }).click();

@@ -30,6 +30,7 @@
 
 	let videos = $state<Video[] | null>(null);
 	let collections = $state<Collection[] | null>(null);
+	let loadError = $state(false);
 	let mode = $state<SortMode>('manual');
 
 	async function reload() {
@@ -58,8 +59,10 @@
 		}
 	}
 
-	$effect(() => {
-		library().then(async (lib) => {
+	async function loadLibrary() {
+		loadError = false;
+		try {
+			const lib = await library();
 			mode = loadMode();
 			slots = loadDefaultSlots();
 			[videos, collections] = await Promise.all([lib.list(), lib.listCollections()]);
@@ -69,7 +72,14 @@
 			if (await enrichPending(lib)) videos = await lib.list();
 			// Links not checked in the last 24 h are checked now (SPEC §5).
 			if (await sweepHealth(lib)) videos = await lib.list();
-		});
+		} catch {
+			// Keep an already-open collection visible if a later background check fails.
+			if (!videos) loadError = true;
+		}
+	}
+
+	$effect(() => {
+		void loadLibrary();
 	});
 
 	const DEFAULT_KEYS = [ALL, FAVORITES, WATCHED];
@@ -409,6 +419,13 @@
 				{/each}
 			</ul>
 		{/if}
+	{:else if loadError}
+		<section class="empty" role="alert">
+			<Illustration kind="library" />
+			<h2>Sua biblioteca não abriu.</h2>
+			<p>O armazenamento deste navegador está indisponível. Seus dados não foram apagados. Confira as permissões e tente de novo.</p>
+			<button class="pill" type="button" onclick={loadLibrary}>Tentar de novo</button>
+		</section>
 	{:else if !cards}
 		<ul class="list" aria-busy="true" aria-label="Carregando coleções">
 			{#each [0, 1] as n (n)}
@@ -440,11 +457,12 @@
 			<section class="empty">
 				<Illustration kind="library" />
 				<h2>Nada aqui ainda.</h2>
-				<p>Cole o link de um vídeo do YouTube, de um Shorts ou de um arquivo .mp4.</p>
+				<p>Cole um link do YouTube, Shorts, Reels, TikTok ou de um arquivo de vídeo.</p>
 				<div class="actions">
 					<a class="pill" href="/add"><Icon name="link" size={20} /> Colar um link</a>
 					<a class="pill ghost" href="/c/new"><Icon name="folder-plus" size={20} /> Nova coleção</a>
 				</div>
+				<a class="help-link" href="/demo">Ver um exemplo sem salvar nada</a>
 			</section>
 		{/if}
 	{:else}
@@ -476,6 +494,7 @@
 <BackToTop />
 
 <style>
+	.help-link { color: inherit; text-underline-offset: 4px; }
 	.library {
 		min-height: 100svh;
 		background: var(--color-bg-light);

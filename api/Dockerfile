@@ -1,7 +1,7 @@
 # octa API image. Build context is the api/ directory (Render "Root Directory" = api).
 # Tags verified against the registries on 2026-11-19 (docker manifest inspect).
 
-FROM golang:1.27.4-alpine AS build
+FROM golang:1.27.5-alpine AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download

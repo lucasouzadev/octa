@@ -19,7 +19,7 @@ test('a video saved while the API was down gets its real title back on the Libra
 				thumbnail: 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg',
 				durationSec: null,
 				health: 'alive',
-				checkedAt: '2026-11-19T12:00:00Z'
+				checkedAt: new Date().toISOString()
 			}
 		});
 	});
