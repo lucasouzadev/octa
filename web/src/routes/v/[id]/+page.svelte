@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
+	import { track } from '#lib/observability/analytics.ts';
+	import { providerOf } from '#lib/observability/events.ts';
 	import { platformOf } from '#lib/platform.ts';
 	import { cardLabel } from '#lib/fan.ts';
 	import { goto } from '$app/navigation';
@@ -52,6 +55,8 @@
 		const opened = openedId;
 		if (!opened) return;
 		library().then((lib) => lib.update(opened, { lastOpenedAt: new Date().toISOString() }));
+		const current = untrack(() => video);
+		if (current) track('video_played', { provider: providerOf(current.source, current.kind) });
 	});
 
 	// Before playing: a link not checked in the last 24 h is checked once (SPEC §5).

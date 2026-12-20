@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { track } from '#lib/observability/analytics.ts';
 	import { goto } from '$app/navigation';
 	import { CollectionError, COLLECTION_NAME_MAX, library } from '#lib/db/index.ts';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -23,6 +24,7 @@
 		busy = true;
 		try {
 			const c = await (await library()).createCollection(name);
+			track('collection_created', {});
 			await goto(`/c/${c.id}`, { replaceState: true });
 		} catch (e) {
 			error = e instanceof CollectionError ? messages[e.code] : 'Não deu para criar agora. Tente de novo.';

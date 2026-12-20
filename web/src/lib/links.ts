@@ -2,6 +2,8 @@
 // the API only adds metadata and health, so a hostile or broken API response
 // can never point the player somewhere else.
 import { LinkError, parseLink, type Ref } from '#lib/providers/parse.ts';
+import { track } from '#lib/observability/analytics.ts';
+import { providerOf } from '#lib/observability/events.ts';
 import type { Library, Video } from '#lib/db/library.ts';
 import { resolveLink, type Meta } from '#lib/api.ts';
 import { newId } from '#lib/id.ts';
@@ -87,7 +89,9 @@ export async function addLink(raw: string, deps: AddDeps): Promise<{ video: Vide
 		Object.assign(video, metaPatch(meta));
 	}
 	try {
-		return { video: await deps.library.put(video), created: true };
+		const saved = await deps.library.put(video);
+		track('video_saved', { provider: providerOf(saved.source, saved.kind) });
+		return { video: saved, created: true };
 	} catch (e) {
 		// A second paste of the same link finished first: the unique canonicalUrl
 		// index rejected ours. Hand back the winner instead of failing.

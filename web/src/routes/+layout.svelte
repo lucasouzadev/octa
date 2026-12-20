@@ -5,7 +5,10 @@
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { onMount } from 'svelte';
-	import { onNavigate } from '$app/navigation';
+	import { afterNavigate, onNavigate } from '$app/navigation';
+	import * as Sentry from '@sentry/sveltekit';
+	import { initAnalytics, track, trackScreen } from '#lib/observability/analytics.ts';
+	import { ObservabilityTestError, shouldFireTest } from '#lib/observability/test-trigger.ts';
 	import { initTilt } from '#lib/tilt.svelte.ts';
 	import { page } from '$app/state';
 	import { themeColorFor } from '#lib/screen.ts';
@@ -16,6 +19,18 @@
 	let { children }: LayoutProps = $props();
 
 	onMount(initTilt);
+
+	// Anonymous product events (docs/analytics.md): opened once, then one screen per navigation,
+	// named by the route template (`/v/[id]`), never the URL.
+	onMount(() => {
+		void initAnalytics();
+		track('app_opened', { standalone: matchMedia('(display-mode: standalone)').matches });
+		if (shouldFireTest(location.search)) {
+			track('observability_test', {});
+			Sentry.captureException(new ObservabilityTestError());
+		}
+	});
+	afterNavigate((nav) => trackScreen(nav.to?.route.id ?? location.pathname));
 
 	// The color this screen paints, for the browser chrome.
 	const screenColor = $derived(theme.override ?? themeColorFor(page.route.id, page.params.id));
