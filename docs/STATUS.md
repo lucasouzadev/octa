@@ -14,6 +14,9 @@ Updated 2026-11-21 (checked against GitHub: every PR #1–#36 is merged). Note 2
 - PR 1 `feat/export-import`: export/import JSON (with `rank`) — rules in `docs/design/DESIGN.md` § Export / import. NOT proven: iOS share sheet on a real iPhone.
 - PR 2 (next): installable PWA, share target, offline shell, provisional icon. PR 3: CI workflow + CSP. No `VITE_API_BASE` work (owner).
 
+## Observability (2026-12-20, branch `claude/observability-sentry-posthog`, draft PR)
+- Sentry (`octa-web`, `octa-api`) + PostHog (anonymous events, `docs/analytics.md`). Owner sets the env vars (spec §Variáveis); not live until then.
+
 ## Pendências (2026-11-21)
 - Main CI: RESOLVED 2026-12-07 (was red until the fix on `fix/restore-pwa-config` was merged) (R7 offline shell, 3 viewports). `qa2.e2e.ts:299` is a known flake on the same run.
 - Owner: final app icon (the current one is provisional); Render Health Check Path `/healthz`; `VITE_API_BASE` for Vercel previews (still unset, out of slice 4); home card "Continuar assistindo".

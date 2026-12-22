@@ -114,6 +114,7 @@ Stores: `videos` (indexes: `canonicalUrl` unique, `health`, `lastOpenedAt`), `co
 - API: p95 `/v1/resolve` ≤ 800 ms with cache miss, ≤ 30 ms hit; cache TTL 6 h for metadata, 1 h for health.
 
 ## 8. Deploy (proposal — owner decides before slice 4)
-- API: container (distroless) on Fly.io or Railway, one small instance, env: `ALLOWED_ORIGINS`, `PORT`.
+- API: container (distroless) on Fly.io or Railway, one small instance, env: `ALLOWED_ORIGINS`, `PORT`, optional `SENTRY_DSN`/`SENTRY_ENVIRONMENT`.
+- Observability: Sentry (`octa-web`, `octa-api`: errors, tracing, logs) and PostHog (anonymous product events). No link, title, collection name, IP or request body ever leaves in telemetry. Spec: `docs/specs/2026-12-20-observability.md`; events: `docs/analytics.md`.
 - PWA: static hosting (Vercel/Netlify/Cloudflare Pages), HTTPS required for service worker and share target.
 - CI (GitHub Actions): `go test`/`go vet`/`govulncheck` + `pnpm check`/`test`/`build` + Playwright on PRs.

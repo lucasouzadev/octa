@@ -17,6 +17,7 @@ import (
 
 	"golang.org/x/time/rate"
 
+	"github.com/lucasouzadev/octa/api/internal/observe"
 	"github.com/lucasouzadev/octa/api/internal/provider"
 	"github.com/lucasouzadev/octa/api/internal/resolve"
 )
@@ -109,6 +110,7 @@ func (s *Server) resolve(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, provider.ErrUnsupported):
 		writeError(w, http.StatusUnprocessableEntity, "unsupported_url")
 	case err != nil:
+		observe.CaptureError(r.Context(), "resolve_internal", err)
 		writeError(w, http.StatusInternalServerError, "internal")
 	default:
 		writeJSON(w, http.StatusOK, m)
