@@ -662,6 +662,10 @@
 		padding-top: var(--space-6);
 	}
 
+	.empty.small :global(.illustration) {
+		align-self: center;
+	}
+
 	.empty.small h2 {
 		font-size: var(--size-h2);
 		line-height: 1.12;

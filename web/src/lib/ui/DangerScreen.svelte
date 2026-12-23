@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { splitMark } from '#lib/danger.ts';
+	import Illustration from '#lib/ui/Illustration.svelte';
 	import { theme } from '#lib/theme.svelte.ts';
 
 	// The orange full-screen moment (DESIGN: "Dead link", action.alert) used for every
@@ -52,8 +53,16 @@
 <svelte:window onkeydown={(e) => e.key === 'Escape' && !busy && oncancel()} />
 
 <div class="danger on-alert" role="alertdialog" aria-modal="true" aria-labelledby="danger-title" aria-describedby="danger-body">
-	{#if thumb}<img class="thumb" src={thumb} alt="" />{/if}
-	{#if visual}<div class="visual" aria-hidden="true">{@render visual()}</div>{/if}
+	<!-- The picture takes the room the words and buttons leave, so it never covers them. -->
+	<div class="art" aria-hidden="true">
+		{#if visual}
+			<div class="visual">{@render visual()}</div>
+		{:else if thumb}
+			<img class="thumb" src={thumb} alt="" />
+		{:else}
+			<div class="visual"><Illustration kind="collection" size={260} /></div>
+		{/if}
+	</div>
 	<div class="copy">
 		<h1 id="danger-title">{parts[0]}{#if parts[1]}<mark>{parts[1]}</mark>{parts[2]}{/if}</h1>
 		<p id="danger-body">{body}</p>
@@ -82,33 +91,42 @@
 	}
 
 	/* The orange surface never moves: it must own the safe areas from the first frame. Only the content rises. */
-	.danger > :not(.thumb) {
+	.danger > * {
 		animation: rise 220ms ease-out;
+	}
+
+	.art {
+		flex: 1 1 0;
+		min-height: 96px;
+		display: grid;
+		place-items: center;
+		container-type: size;
 	}
 
 	/* The cover is shown as it is: clear, big, a little tilted. Nothing tints it. */
 	.thumb {
-		position: absolute;
-		top: calc(12% + env(safe-area-inset-top));
-		left: 50%;
-		width: min(84%, 420px);
+		width: min(84cqw, 420px, 140cqh);
 		aspect-ratio: 16 / 9;
 		object-fit: cover;
 		border-radius: 18px;
 		box-shadow: 0 10px 30px rgb(0 0 0 / 0.28);
-		transform: translateX(-50%) rotate(-6deg);
+		transform: rotate(-6deg);
 	}
 
-	/* Same place as the single cover: upper part, centered, above the words. */
 	.visual {
-		position: absolute;
-		top: calc(10% + env(safe-area-inset-top));
-		left: 50%;
-		width: min(88%, 420px);
-		translate: -50% 0;
+		width: min(88cqw, 420px, 150cqh);
 		display: grid;
-		place-items: center;
+		grid-template-columns: 100%;
+		justify-items: center;
 		color: var(--color-text-light);
+	}
+
+	.visual :global(.illustration) {
+		width: min(100%, 260px);
+		height: auto;
+		max-height: 100cqh;
+		/* The play mark takes the screen color, so it shows on the dark card. */
+		--color-bg-dark: var(--color-action-alert);
 	}
 
 	.copy,
@@ -184,8 +202,59 @@
 		}
 	}
 
+	/* Phone on its side: picture on the left, words and buttons on the right. */
+	@media (orientation: landscape) and (max-height: 599px) {
+		.danger {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-rows: auto auto;
+			align-content: center;
+			gap: var(--space-4) var(--space-6);
+			padding-block: calc(var(--space-4) + env(safe-area-inset-top)) calc(var(--space-4) + env(safe-area-inset-bottom));
+		}
+
+		.art {
+			grid-row: 1 / -1;
+		}
+
+		h1 {
+			font-size: clamp(28px, 8vh, 44px);
+		}
+
+		.actions button {
+			height: 52px;
+		}
+	}
+
+	/* Tablet and desktop: one centered group, the two actions side by side. */
+	@media (min-width: 600px) and (min-height: 600px) {
+		.danger {
+			justify-content: center;
+		}
+
+		.art {
+			flex: 0 1 min(34vh, 320px);
+		}
+
+		.copy {
+			text-align: center;
+		}
+
+		p {
+			margin-inline: auto;
+		}
+
+		.actions {
+			flex-direction: row;
+		}
+
+		.actions button {
+			flex: 1;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
-		.danger > :not(.thumb) {
+		.danger > * {
 			animation: none;
 		}
 	}

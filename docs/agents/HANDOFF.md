@@ -13,7 +13,8 @@ Spec: `docs/specs/2026-12-23-delete-keyboard-large-screens.md` (its "done when" 
 - Earlier task (empty states, `3600fa5`): done; library fan and Organize on the empty library stay.
 
 ## State
-- Slice 1 (delete screens, drawings): next; no app code or test edited yet. Slices 2 (keyboard), 3 (large screens), 4 (rules): not started.
+- Slice 1 (delete screens, drawings): done; `delete-screens` + `empty-states` PASS (22, 14 skipped by project), check PASS, test 380/380.
+- Slices 2 (keyboard), 3 (large screens), 4 (rules): not started.
 - Merge: no PR. Production: not deployed. Branch CI: N/A (runs only on main/PR).
 - Last full E2E, on `74085f3`: FAIL, 8 failures in `qa2`, fixed in `3600fa5` (`qa2` 63/63). Full suite not repeated since.
 - Real iPhone/iPad: NOT RUN.

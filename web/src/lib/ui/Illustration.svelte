@@ -1,7 +1,7 @@
 <script lang="ts">
-	// Illustrations for empty states. Library and collection are filled cards (a fan of three, a
-	// single one); search and trash are line art, one stroke. The main shape is currentColor and
-	// its play mark takes the screen color, so they sit on light and dark screens alike.
+	// Illustrations for empty states. All are filled shapes: a fan of three cards, a single card,
+	// a magnifier over two cards, a card falling into a bin. Cards and glass take currentColor and
+	// the screen color; the bin is black on purpose, it only appears on the orange screen.
 	let { kind, size = 168 }: { kind: 'library' | 'collection' | 'search' | 'trash'; size?: number } = $props();
 </script>
 
@@ -35,27 +35,27 @@
 			<path d="M-16 -60l34 20l-34 20z" fill="var(--color-bg-dark)" />
 		</g>
 	{:else if kind === 'trash'}
-		<!-- A hand lets go of a player; it drops into a trash can. Dashed line = the throw. -->
-		<g transform="translate(-4 14) rotate(38 40 100)">
-			<path d="M20 118 V62 a5 5 0 0 1 10 0 V82 H32 V54 a5 5 0 0 1 10 0 V82 H44 V58 a5 5 0 0 1 10 0 V82 H56 V68 a5 5 0 0 1 10 0 V102 Q66 118 52 118 Z" />
-			<path d="M20 98 Q8 94 6 82 a4.5 4.5 0 0 1 9 -2 L22 92" />
+		<!-- A card tipping into a filled bin. -->
+		<g stroke="none">
+			<g transform="rotate(24 112 36)">
+				<rect data-part="card" x="78" y="14" width="68" height="44" rx="10" fill="#fff" />
+				<path d="M105 27l17 9l-17 9z" fill="#111" />
+			</g>
+			<g data-part="bin" fill="#111">
+				<rect x="54" y="68" width="92" height="12" rx="6" />
+				<path d="M62 84h76l-6 44a8 8 0 0 1 -8 7h-48a8 8 0 0 1 -8 -7z" />
+			</g>
+			<path d="M84 94v30M100 94v30M116 94v30" stroke="#fff" stroke-width="5" opacity="0.35" />
 		</g>
-		<g transform="rotate(18 112 34)">
-			<rect x="92" y="18" width="44" height="28" rx="6" />
-			<path d="M108 25 V39 L120 32 Z" />
-		</g>
-		<path d="M82 62 Q90 44 90 30" stroke-dasharray="2 7" />
-		<path d="M128 84 H184" />
-		<path d="M146 84 V77 H166 V84" />
-		<path d="M133 92 L138 130 H174 L179 92" />
-		<path d="M150 100 V122 M156 100 V122 M162 100 V122" />
 	{:else}
-		<!-- A magnifying glass, a screen it did not find. -->
-		<rect x="116" y="24" width="68" height="44" rx="8" />
-		<path d="M142 36 V56 L158 46 Z" />
-		<circle cx="62" cy="62" r="30" />
-		<path d="M84 84 L112 112" />
-		<path d="M52 62 H72" />
+		<!-- A magnifying glass with a play mark, over two cards it did not match. -->
+		<g stroke="none">
+			<rect data-part="card" x="30" y="30" width="92" height="62" rx="12" fill="#d9d9d9" transform="rotate(-12 76 61)" />
+			<rect data-part="card" x="84" y="40" width="92" height="62" rx="12" fill="#9a9a9a" transform="rotate(11 130 71)" />
+		</g>
+		<circle cx="98" cy="68" r="34" fill="var(--color-bg-light)" stroke-width="10" />
+		<path d="M124 94 L148 118" stroke-width="14" />
+		<path d="M89 53 L115 68 L89 83 Z" fill="currentColor" stroke="none" />
 	{/if}
 </svg>
 
