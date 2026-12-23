@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { keepInView } from '#lib/ui/keepInView.ts';
 	import { toast } from '#lib/toast.svelte.ts';
 	import { library, type Video } from '#lib/db/index.ts';
 	import { editVideo, EditError } from '#lib/links.ts';
@@ -58,7 +59,7 @@
 
 <Sheet open={video !== null} title="Editar vídeo" {onclose}>
 	{#if video}
-		<form onsubmit={save} novalidate>
+		<form use:keepInView onsubmit={save} novalidate>
 			<label for="edit-title">Título</label>
 			<input id="edit-title" type="text" bind:value={title} autocomplete="off" maxlength="310" />
 			<label for="edit-url">Link</label>

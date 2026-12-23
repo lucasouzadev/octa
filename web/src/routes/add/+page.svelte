@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { keepInView } from '#lib/ui/keepInView.ts';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -66,7 +67,7 @@
 		<p>Nada sobe, nada baixa. O vídeo fica aqui enquanto o link existir.</p>
 	</div>
 
-	<form onsubmit={submit} novalidate>
+	<form use:keepInView onsubmit={submit} novalidate>
 		<TextField
 			id="link"
 			label="Link do vídeo"

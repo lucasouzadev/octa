@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { keepInView } from '#lib/ui/keepInView.ts';
 	import { track } from '#lib/observability/analytics.ts';
 	import { goto } from '$app/navigation';
 	import { CollectionError, COLLECTION_NAME_MAX, library } from '#lib/db/index.ts';
@@ -45,7 +46,7 @@
 		<p>Os vídeos continuam em Todos. A coleção só organiza e define a ordem de assistir.</p>
 	</div>
 
-	<form onsubmit={submit} novalidate>
+	<form use:keepInView onsubmit={submit} novalidate>
 		<TextField
 			id="name"
 			label="Nome da coleção"

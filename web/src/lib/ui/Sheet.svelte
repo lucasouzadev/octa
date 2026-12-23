@@ -63,6 +63,25 @@
 		else hide(false);
 	});
 
+	// iOS keeps the page size when the keyboard opens: follow the visible area instead.
+	$effect(() => {
+		const view = window.visualViewport;
+		if (!view || !dialog || !open) return;
+		const node = dialog;
+		const fit = () => {
+			const covered = Math.max(0, innerHeight - view.height - view.offsetTop);
+			node.style.setProperty('--visible-height', `${view.height}px`);
+			node.style.setProperty('--covered', `${covered}px`);
+		};
+		fit();
+		view.addEventListener('resize', fit);
+		view.addEventListener('scroll', fit);
+		return () => {
+			view.removeEventListener('resize', fit);
+			view.removeEventListener('scroll', fit);
+		};
+	});
+
 	let startY = 0;
 	let lastY = 0;
 	let lastT = 0;
@@ -132,7 +151,7 @@
 	.sheet {
 		border: none;
 		padding: 0;
-		margin: auto auto 0;
+		margin: auto auto var(--covered, 0px);
 		width: 100%;
 		max-width: var(--layout-content-max);
 		max-height: none;
@@ -171,7 +190,7 @@
 		background: var(--color-surface-dark);
 		border-radius: var(--radius-card) var(--radius-card) 0 0;
 		padding: 0 var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom));
-		max-height: 85dvh;
+		max-height: min(85dvh, var(--visible-height, 100dvh));
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		outline: none;
