@@ -80,7 +80,10 @@ Gradient washes, glassmorphism on content, colored chrome on B&W screens, more t
 - **Every sheet is `ui/Sheet.svelte`.** Handle, slide-in/out, drag up/down (1:1 down, rubber band up, closes past 1/3 height or on a flick), Esc and backdrop close, reduced motion = no animation. `sheet-rule.spec.ts` fails if any other file uses `<dialog` or `showModal(`.
 - **SUPERSEDED by QA round 3 (2026-11-19): text entry no longer docks.** ~~Text entry on touch devices docks above the keyboard~~ ** (`ui/DockedInput.svelte`): the page does not scroll or move, only the field comes forward over a light dim; tap outside closes and keeps the text; Enter or the send icon sends; errors render inside the bar. Mouse devices keep the field in the page. Position comes from `visualViewport` (`lib/keyboard.ts`), so the same code works in Safari, an installed PWA and Capacitor.**
 - **Create content** lives in one place: the Library "+" (shown only after the first link) opens a popover from the button (+ becomes −) with "Colar link" and "Nova coleção". No dashed card, no placeholder tiles.
-- **Empty states** = line-art illustration (`ui/Illustration.svelte`, one stroke, currentColor) + action buttons. An empty collection is a plain card without the fan.
+- **Delete screens** (2026-12-23): picture, text and buttons never overlap, from 320x568 up. Portrait = picture above the text; phone landscape = side by side; large screens = one centered group, buttons in a row. Full-screen orange on every device. The trash drawing is a card falling into a filled black bin; the empty search is a filled magnifier over two cards.
+- **Keyboard** (2026-12-23): the focused field and the main button stay above the keyboard by scrolling (`ui/keepInView.ts`); sheets follow `visualViewport`. No docked bar (see QA round 3).
+- **Large screens** (2026-12-23; width **and** height >= 600px, so a phone in landscape keeps the sheet): `ui/Sheet.svelte` takes `large="menu"` (Mais, Mover: beside the button that opened it) or `large="panel"` (Organizar, Editar vídeo: centered). No handle, no drag; Esc and outside click close; focus returns to the button. A new sheet states which of the two it is. A sheet with a preview (Mover) shows it inside the menu, above the title.
+- **Empty states** (updated 2026-12-23) = illustration (`ui/Illustration.svelte`) + action buttons, centered, buttons on one row down to 320px. Library = a fan of three filled cards; empty collection = one filled card; search and trash stay line art (one stroke, currentColor). Organize on an empty library shows only the data actions, no tabs. An empty collection is a plain card without the fan.
 - **Long lists** get a back-to-top arrow (`ui/BackToTop.svelte`) after ~1.2 screens of scroll.
 - **One color edge to edge:** html/body and the browser theme color follow the screen (`lib/screen.ts`): blue on /add and /c/new, white on the Library, black elsewhere.
 - **Viewer fits the screen** without scroll or cut: `100svh` layout, the player is sized from its own container (`cqw/cqh`).
@@ -96,7 +99,7 @@ Gradient washes, glassmorphism on content, colored chrome on B&W screens, more t
 - **Rename a collection happens in the title itself** (one input, Enter saves, Esc cancels). No second input below.
 - **App feel on mobile:** zoom and text selection are off (`user-scalable=no`, `user-select:none`), except inside fields; fields are >= 16px so iOS does not zoom. Accessibility tradeoff chosen by the owner.
 - **SUPERSEDED by QA round 3:** ~~Docked bar is pinned to the visual viewport frame (`visualFrame` in `lib/keyboard.ts`), the page is locked while it is open; `?kbdebug` prints the measures on a real device.~~
-- **Illustrations** are redrawn: one idea per scene, no overlaps, one stroke weight.
+- **Illustrations** are redrawn: one idea per scene. Search and trash: no overlaps, one stroke weight. Library and collection: filled cards since 2026-12-23 (the Library fan overlaps on purpose).
 - NOT RUN: real iPhone/iPad.
 
 ## Cinema player (slice 3c, owner 2026-11-19: "um cinema pessoal")

@@ -106,7 +106,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-2);
-		height: 40px;
+		height: var(--layout-touch-min);
 		padding: 0 var(--space-4);
 		border: none;
 		border-radius: var(--radius-pill);
@@ -130,5 +130,16 @@
 	.error {
 		color: var(--color-text-dark);
 		font-weight: 600;
+	}
+
+	/* Narrow phones: "Colar" drops under the field so the example link fits whole. */
+	@media (max-width: 359px) {
+		.row {
+			flex-wrap: wrap;
+		}
+
+		input {
+			flex-basis: 100%;
+		}
 	}
 </style>

@@ -84,11 +84,11 @@ test('search reaches videos that live inside a collection', async ({ page }) => 
 	await expect(page.getByRole('list', { name: 'Resultados da busca' }).getByText(ACORDES)).toBeVisible();
 });
 
-test('search is disabled while the library is empty', async ({ page }) => {
+test('search is hidden while the library is empty', async ({ page }) => {
 	await mockNetwork(page);
 	await page.goto('/');
 	await expect(page.getByRole('heading', { name: 'Nada aqui ainda.' })).toBeVisible();
-	await expect(page.getByRole('button', { name: 'Buscar vídeos' })).toBeDisabled();
+	await expect(page.getByRole('button', { name: 'Buscar vídeos' })).toHaveCount(0);
 });
 
 test('search screen has no horizontal overflow', async ({ page }) => {

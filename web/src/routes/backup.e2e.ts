@@ -15,8 +15,10 @@ async function createCollection(page: Page, name: string) {
 
 async function openSheet(page: Page) {
 	await page.getByRole('button', { name: 'Organizar', exact: true }).click();
-	await page.getByRole('tab', { name: 'Dados', exact: true }).click();
 	await expect(page.locator('dialog.sheet[data-state="open"]')).toBeVisible();
+	// An empty library has no tabs: the sheet is the data page already.
+	const data = page.getByRole('tab', { name: 'Dados', exact: true });
+	if (await data.count()) await data.click();
 }
 
 // The share sheet is not what these tests are about: plain download everywhere.

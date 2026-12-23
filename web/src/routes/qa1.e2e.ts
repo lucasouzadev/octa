@@ -70,7 +70,10 @@ test.describe('R1.7 Assistir em sequência', () => {
 	});
 });
 
+// Bottom sheet only: large screens open menus and panels (large-screens.e2e.ts).
 test.describe('R1.3 native sheet', () => {
+	test.use({ viewport: { width: 390, height: 844 } });
+
 	async function openMove(page: Page) {
 		await seed(page);
 		await page.goto('/c/todos');

@@ -62,7 +62,7 @@
 	}
 </script>
 
-<Sheet open={targets.length > 0} title="Mover para" {onclose}>
+<Sheet large="menu" open={targets.length > 0} title="Mover para" {onclose}>
 	{#snippet crown()}
 		{#if targets.length}
 			<div class="covers" class:many={targets.length > 1}>

@@ -68,6 +68,8 @@ test.describe('R2.2 app feel and the Library header', () => {
 	test('no zoom, no text selection outside fields, 16px+ fields', async ({ page }) => {
 		await mockNetwork(page);
 		await page.goto('/c/new');
+		// The page is rendered on the client: the field exists only after hydration.
+		await expect(page.locator('input').first()).toBeVisible();
 		expect(await page.locator('meta[name="viewport"]').getAttribute('content')).toMatch(/user-scalable=no/);
 		const sel = await page.evaluate(() => [
 			getComputedStyle(document.body).userSelect,
@@ -145,23 +147,16 @@ test.describe('R2.4 buttons', () => {
 });
 
 test.describe('R2.5 illustrations', () => {
-	for (const [path, kind] of [
-		['/', 'library'],
-		['/c/todos', 'collection']
+	for (const [path, kind, cards] of [
+		['/', 'library', 3],
+		['/c/todos', 'collection', 1]
 	] as const) {
-		test(`the ${kind} empty state is a clean line drawing`, async ({ page }) => {
+		test(`the ${kind} empty state draws ${cards} filled card(s)`, async ({ page }) => {
 			await mockNetwork(page);
 			await page.goto(path);
 			const svg = page.locator(`svg.illustration[data-kind="${kind}"]`);
 			await expect(svg).toBeVisible();
-			// Shapes stay apart: no two top-level shapes share an area.
-			const boxes = await svg.locator('> rect, > circle, > g, > path').evaluateAll((els) =>
-				els.map((el) => {
-					const b = (el as SVGGraphicsElement).getBBox();
-					return { x: b.x, y: b.y, w: b.width, h: b.height };
-				})
-			);
-			expect(boxes.length).toBeGreaterThan(2);
+			await expect(svg.locator('[data-part="card"]')).toHaveCount(cards);
 			await svg.screenshot({ path: `test-results/qa2/illustration-${kind}-${test.info().project.name}.png` });
 		});
 	}

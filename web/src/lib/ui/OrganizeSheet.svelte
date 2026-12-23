@@ -10,6 +10,7 @@
 		open,
 		mode,
 		canOrder,
+		dataOnly = false,
 		onmode,
 		onreorder,
 		onexport,
@@ -20,6 +21,8 @@
 		mode: SortMode;
 		/** Two or more collections of the person's own: fewer have nothing to order. */
 		canOrder: boolean;
+		/** Empty library: nothing to organize, so only the data actions, without tabs. */
+		dataOnly?: boolean;
 		onmode: (mode: SortMode) => void;
 		onreorder: () => void;
 		onexport: () => void;
@@ -48,13 +51,20 @@
 	}
 </script>
 
-<Sheet {open} title="Organizar" {onclose}>
-	<div class="tabs" role="tablist" aria-label="Páginas">
-		<button class="tab" type="button" role="tab" id="org-tab-organize" aria-selected={page === 'organize'} aria-controls="org-page" onclick={() => (page = 'organize')}>Organizar</button>
-		<button class="tab" type="button" role="tab" id="org-tab-data" aria-selected={page === 'data'} aria-controls="org-page" onclick={() => (page = 'data')}>Dados</button>
-	</div>
-	<div id="org-page" class="page" role="tabpanel" aria-labelledby={page === 'organize' ? 'org-tab-organize' : 'org-tab-data'}>
-		{#if page === 'organize'}
+<Sheet large="panel" {open} title="Organizar" {onclose}>
+	{#if !dataOnly}
+		<div class="tabs" role="tablist" aria-label="Páginas">
+			<button class="tab" type="button" role="tab" id="org-tab-organize" aria-selected={page === 'organize'} aria-controls="org-page" onclick={() => (page = 'organize')}>Organizar</button>
+			<button class="tab" type="button" role="tab" id="org-tab-data" aria-selected={page === 'data'} aria-controls="org-page" onclick={() => (page = 'data')}>Dados</button>
+		</div>
+	{/if}
+	<div
+		id="org-page"
+		class="page"
+		role={dataOnly ? undefined : 'tabpanel'}
+		aria-labelledby={dataOnly ? undefined : page === 'organize' ? 'org-tab-organize' : 'org-tab-data'}
+	>
+		{#if page === 'organize' && !dataOnly}
 			{#if canOrder}
 				<div class="group" role="radiogroup" aria-label="Ordenar coleções por">
 					{#each SORT_MODES as m (m.mode)}

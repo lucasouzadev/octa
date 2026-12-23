@@ -28,4 +28,15 @@ describe('one sheet', () => {
 		const src = readFileSync(join(root, 'lib', 'ui', 'Sheet.svelte'), 'utf8');
 		expect(src).toContain('class="handle"');
 	});
+
+	// Owner rule 2026-12-23: on large screens a sheet is a menu or a centered panel.
+	it('every sheet says what it is on large screens', () => {
+		const missing = [...files(root)]
+			.filter((f) => {
+				const tags = readFileSync(f, 'utf8').match(/<Sheet\b[^\n]*/g) ?? [];
+				return tags.some((tag) => !/large="(menu|panel)"/.test(tag));
+			})
+			.map((f) => relative(root, f));
+		expect(missing).toEqual([]);
+	});
 });

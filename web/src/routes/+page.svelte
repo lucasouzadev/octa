@@ -324,15 +324,11 @@
 	{:else}
 		<header>
 			<div class="side">
-			<button
-				class="icon-button"
-				type="button"
-				onclick={openSearch}
-				aria-label="Buscar vídeos"
-				disabled={!videos || videos.length === 0}
-			>
-				<Icon name="search" />
-			</button>
+			{#if videos && videos.length > 0}
+				<button class="icon-button" type="button" onclick={openSearch} aria-label="Buscar vídeos">
+					<Icon name="search" />
+				</button>
+			{/if}
 			</div>
 			<div class="heading">
 				<h1>Minha coleção</h1>
@@ -484,6 +480,7 @@
 	open={organizeOpen}
 	{mode}
 	canOrder={(cards?.length ?? 0) >= 2}
+	dataOnly={videos?.length === 0 && collections?.length === 0}
 	onmode={chooseMode}
 	onreorder={startReorder}
 	onexport={doExport}
@@ -663,6 +660,10 @@
 
 	.empty.small {
 		padding-top: var(--space-6);
+	}
+
+	.empty.small :global(.illustration) {
+		align-self: center;
 	}
 
 	.empty.small h2 {
@@ -867,6 +868,25 @@
 
 	.pill {
 		gap: var(--space-2);
+	}
+
+	/* The empty Library: everything on the middle axis, both actions on one row down to 320px. */
+	.empty:not(.small) {
+		align-items: center;
+		padding-inline: 0;
+		text-align: center;
+	}
+
+	.empty .actions {
+		flex-wrap: nowrap;
+		justify-content: center;
+		gap: var(--space-2);
+	}
+
+	.empty .actions .pill {
+		padding-inline: var(--space-3);
+		font-size: var(--size-meta);
+		white-space: nowrap;
 	}
 
 	.pill.ghost {

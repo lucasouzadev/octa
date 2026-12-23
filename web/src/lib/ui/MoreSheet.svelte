@@ -25,7 +25,7 @@
 	};
 </script>
 
-<Sheet open={video !== null} title="Mais" {onclose}>
+<Sheet large="menu" open={video !== null} title="Mais" {onclose}>
 	{#if video}
 		<button class="option" type="button" onclick={run(onwatched)}>
 			<Icon name={video.watched ? 'eye' : 'check'} size={20} />

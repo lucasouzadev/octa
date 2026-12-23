@@ -403,7 +403,7 @@
 		</section>
 
 		{#if videos.length === 0}
-			<section class="state">
+			<section class="state empty">
 				<Illustration kind="collection" />
 				<h2>Nada aqui ainda.</h2>
 				<p>
@@ -732,6 +732,30 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-3);
+	}
+
+	/* Only the empty collection is centered: loading and "not found" share .state. */
+	.state.empty {
+		align-items: center;
+		text-align: center;
+	}
+
+	.empty .actions {
+		flex-wrap: nowrap;
+		justify-content: center;
+		gap: var(--space-2);
+	}
+
+	.empty .actions .pill {
+		padding-inline: var(--space-5);
+		white-space: nowrap;
+	}
+
+	/* 320px phones: tighter pills keep the row inside the screen margins. */
+	@media (max-width: 359px) {
+		.empty .actions .pill {
+			padding-inline: var(--space-3);
+		}
 	}
 
 	.pill.ghost {

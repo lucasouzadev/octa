@@ -71,7 +71,7 @@ cd web && pnpm test:e2e                      # Playwright (phone, tablet, deskto
 - User library lives on the device (IndexedDB). The API keeps no user data, no accounts, no logs of URLs beyond request-scoped debugging.
 - API outbound fetches are SSRF-hardened: https/http only, public IPs only (checked after DNS, on every redirect), ≤3 redirects, 5s timeout, 1 MB body cap, allowlisted hosts for oEmbed. See `docs/architecture/ARCHITECTURE.md` §Security.
 - Embeds use official players only (YouTube nocookie iframe, Instagram/TikTok embed pages, native `<video>`). Never scrape or bypass a platform's embed restrictions.
-- UI: ≤ 3 visible actions per screen; black/white by default, color only on action screens (`docs/design/DESIGN.md`); 3D only on thumbnails, never on a playing video; `prefers-reduced-motion` and low-end devices get the CSS fallback.
+- UI: ≤ 3 visible actions per screen; black/white by default, color only on action screens (`docs/design/DESIGN.md`); 3D only on thumbnails, never on a playing video; layouts never overlap from 320px up, the keyboard never hides the main button, and large screens use menus/panels instead of bottom sheets; `prefers-reduced-motion` and low-end devices get the CSS fallback.
 
 **Project map** (open by task, not at boot)
 
