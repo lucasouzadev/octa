@@ -13,11 +13,12 @@ Spec: `docs/specs/2026-12-23-delete-keyboard-large-screens.md` (its "done when" 
 - Earlier task (empty states, `3600fa5`): done; library fan and Organize on the empty library stay.
 
 ## State
-- Slice 1 (delete screens, drawings): done; `delete-screens` + `empty-states` PASS (22, 14 skipped by project), check PASS, test 380/380.
-- Slices 2 (keyboard), 3 (large screens), 4 (rules): not started.
+- Slices 1-4 done (delete screens and drawings, keyboard, large-screen menus and panels, rules).
+- Check PASS, unit 381/381, full E2E 813 passed / 54 skipped by project (2026-12-23).
+- `qa1` R1.3 and `qa3` R3.9 now run at phone size: the sheet and its video crown do not exist in the large-screen menu.
+- Owner to confirm: the large-screen Move menu has no video preview (the crown is phone-only).
 - Merge: no PR. Production: not deployed. Branch CI: N/A (runs only on main/PR).
-- Last full E2E, on `74085f3`: FAIL, 8 failures in `qa2`, fixed in `3600fa5` (`qa2` 63/63). Full suite not repeated since.
-- Real iPhone/iPad: NOT RUN.
+- Real iPhone/iPad keyboard: NOT RUN.
 
 ## Also open
 Observability env vars; physical tests; Render `/healthz` and `CLIENT_IP_HEADER`; app icon;

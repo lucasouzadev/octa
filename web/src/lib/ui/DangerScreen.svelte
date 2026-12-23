@@ -105,7 +105,7 @@
 
 	/* The cover is shown as it is: clear, big, a little tilted. Nothing tints it. */
 	.thumb {
-		width: min(84cqw, 420px, 140cqh);
+		width: min(90cqw, 420px, 140cqh);
 		aspect-ratio: 16 / 9;
 		object-fit: cover;
 		border-radius: 18px;
@@ -114,7 +114,7 @@
 	}
 
 	.visual {
-		width: min(88cqw, 420px, 150cqh);
+		width: min(94cqw, 420px, 150cqh);
 		display: grid;
 		grid-template-columns: 100%;
 		justify-items: center;
