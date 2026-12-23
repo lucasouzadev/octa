@@ -45,13 +45,15 @@ test('a wrong link says what is wrong and leaves a way out', async ({ page }) =>
 
 // AGENTS.md: at most 3 visible actions per screen. Counted: every visible button
 // and pill/CTA link. Not counted: close, back and help links (navigation).
-async function expectFewActions(page: Page, screen: string) {
+async function expectFewActions(page: Page, screen: string, allowed: string[] = []) {
 	const names = await page
 		.locator('button:visible, a.pill:visible, a.cta:visible')
 		.evaluateAll((els) =>
 			els.map((el) => (el.getAttribute('aria-label') ?? el.textContent ?? '').trim())
 		);
-	expect.soft(names.length, `${screen}: ${names.join(' | ')}`).toBeLessThanOrEqual(3);
+	const extra = names.filter((name) => !allowed.includes(name));
+	const limit = allowed.length ? 1 : 3; // the exception plus the overflow menu
+	expect.soft(extra.length, `${screen}: ${names.join(' | ')}`).toBeLessThanOrEqual(limit);
 }
 
 test('no first-visit screen offers more than 3 actions', async ({ page }) => {
@@ -66,5 +68,6 @@ test('no first-visit screen offers more than 3 actions', async ({ page }) => {
 	await page.goto('/');
 	await addFirstVideo(page);
 	await expect(page.getByRole('heading', { name: TITLE })).toBeVisible();
-	await expectFewActions(page, 'player');
+	// DESIGN.md: recorded exception, the viewer has four (owner order, QA round 1).
+	await expectFewActions(page, 'player', ['Compartilhar', 'Mover', 'Curtir', 'Próximo vídeo']);
 });

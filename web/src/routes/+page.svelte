@@ -324,15 +324,11 @@
 	{:else}
 		<header>
 			<div class="side">
-			<button
-				class="icon-button"
-				type="button"
-				onclick={openSearch}
-				aria-label="Buscar vídeos"
-				disabled={!videos || videos.length === 0}
-			>
-				<Icon name="search" />
-			</button>
+			{#if videos && videos.length > 0}
+				<button class="icon-button" type="button" onclick={openSearch} aria-label="Buscar vídeos">
+					<Icon name="search" />
+				</button>
+			{/if}
 			</div>
 			<div class="heading">
 				<h1>Minha coleção</h1>

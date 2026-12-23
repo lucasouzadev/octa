@@ -1,8 +1,15 @@
-# Handoff — observability (Sentry + PostHog), 2026-12-20
+# Handoff — first-visit E2E and 3-action rule, 2026-12-23
 
-Owner approved the five-project spec (`docs/specs/2026-12-20-observability.md`). Branch `claude/observability-sentry-posthog`, PR in draft, no merge (owner merges).
+## Goal
+First-visit E2E passes — owner approved "Só a biblioteca": hide search on an empty library; the viewer keeps its four buttons (recorded exception in DESIGN.md).
 
-- Implementation: `web/src/lib/observability/` (privacy filters, Sentry init, PostHog, event list, `?obs-test=1`), `web/src/hooks.client.ts`, `vite.config.ts` (Sentry plugin, release/env defines), `api/internal/observe` (sentry-go, redaction, slog → Sentry for warn+), events in `docs/analytics.md`.
-- Sentry projects created: `octa-web`, `octa-api` (org `lucasouza`).
-- Owner to create: Vercel `VITE_SENTRY_DSN`, `VITE_POSTHOG_KEY`, `SENTRY_AUTH_TOKEN`; Render `SENTRY_DSN` (+ optional `SENTRY_ENVIRONMENT`). PostHog project `octa` with "Discard client IP data".
-- Not proven: events from the real Vercel/Render deploys (vars unset), PostHog ingestion (connector not authorized in the session), iPhone.
+## State
+- Branch `claude/vigilant-lovelace-oxatxr`; no PR (not requested); CI N/A (runs only on main/PR).
+- Observability merged (PR #49). Real events not confirmed: Sentry/PostHog only had test events on 2026-12-23.
+- QA: see the last commit message; physical devices NOT RUN.
+
+## Next step
+Owner picks: observability env vars (Vercel `VITE_SENTRY_DSN`, `VITE_POSTHOG_KEY`, `SENTRY_AUTH_TOKEN`; Render `SENTRY_DSN`; PostHog project) or physical tests.
+
+## Also open
+Render health check `/healthz` and `CLIENT_IP_HEADER`; app icon; "Continuar assistindo" card; `VITE_API_BASE` previews; flaky tests (qa2, enrich, transitions, monitors); fixed fixture dates; `docs/STATUS.md` stale.
