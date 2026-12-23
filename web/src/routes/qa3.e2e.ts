@@ -417,7 +417,7 @@ test.describe('R3.8 every action in the sheets answers with a short notice', () 
 	});
 });
 
-// The crown belongs to the bottom sheet: the large-screen menu has no room above it.
+// The crown belongs to the bottom sheet: the large-screen menu shows the preview inside it.
 test.describe('R3.9 Mover shows the video on the crown of the sheet', () => {
 	test.use({ viewport: { width: 390, height: 844 } });
 

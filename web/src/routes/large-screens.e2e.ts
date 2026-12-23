@@ -78,6 +78,23 @@ test.describe('large screens', () => {
 		await expect(page.getByRole('button', { name: 'Mover', exact: true })).toBeFocused();
 	});
 
+	test('Move shows the video preview inside the menu, above the options', async ({ page }) => {
+		await video(page);
+		await page.getByRole('button', { name: 'Mover', exact: true }).click();
+		const panel = sheet(page, 'Mover para');
+		await settled(panel);
+		const cover = panel.locator('.covers');
+		await expect(cover).toBeVisible();
+		const c = await box(cover);
+		const p = await box(panel);
+		const title = await box(panel.getByRole('heading'));
+		expect(c.x).toBeGreaterThanOrEqual(p.x);
+		expect(c.x + c.width).toBeLessThanOrEqual(p.x + p.width);
+		expect(c.y).toBeGreaterThanOrEqual(p.y);
+		expect(c.y + c.height).toBeLessThanOrEqual(title.y);
+		expect(p.y + p.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+	});
+
 	test('Organize is a centered panel; Esc closes and focus returns', async ({ page }) => {
 		await page.goto('/');
 		await page.getByRole('button', { name: 'Organizar' }).click();

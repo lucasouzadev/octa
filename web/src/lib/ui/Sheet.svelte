@@ -188,8 +188,9 @@
 >
 	<div class="rise" class:dragging style={`--drag: ${offset}px`}>
 		<!-- Outside the panel: the panel scrolls, and a scroll area would clip the half above the edge. -->
-		{#if crown}<div class="crown" aria-hidden="true">{@render crown()}</div>{/if}
+		{#if crown && variant !== 'menu'}<div class="crown" aria-hidden="true">{@render crown()}</div>{/if}
 		<div class="panel" class:crowned={!!crown} bind:this={panel} tabindex="-1">
+			{#if crown && variant === 'menu'}<div class="inset" aria-hidden="true">{@render crown()}</div>{/if}
 			<div
 				class="grab"
 				role="presentation"
@@ -348,8 +349,10 @@
 		background: rgb(0 0 0 / 0.2);
 	}
 
-	.sheet[data-variant='menu'] .crown {
-		display: none;
+	.inset {
+		display: flex;
+		justify-content: center;
+		padding-top: 12px;
 	}
 
 	.sheet[data-variant='menu'] .panel.crowned {
