@@ -16,17 +16,25 @@ empty library shows only Data (import/export).
   `routes/backup.e2e.ts`, `routes/empty-states.e2e.ts`, `docs/design/DESIGN.md`.
 - Merge: no PR. Production: not deployed. Branch CI: N/A (runs only on main/PR).
 - PASS: `pnpm check` (0 errors), `pnpm test` (380/380).
-- PASS: E2E empty-states, organize, organize-pages, backup, qa4, qa5, tilt, first-visit, search
-  (232 passed, 14 skipped), run before the 320px margin fix below.
-- Full E2E suite, with the margin fix: IN PROGRESS at commit time; not a PASS until its result is recorded.
+- Full E2E on `74085f3`: FAIL, 784 passed, 24 skipped, 8 failed, all in `qa2.e2e.ts` (see Fix round).
+- After the test fixes: `qa2` PASS (63/63). App code is unchanged since the full run; the full suite was not repeated.
 - Real iPhone/iPad: NOT RUN.
 
 ## Fix round
 - Empty collection at 320px: buttons were 7px from the edge (found in a screenshot; the spec only checked
   overflow). Tighter pills below 360px; the spec now requires 16px margins.
+- `qa2` illustrations: the test still required the old line art; it now checks 3 cards (library) and 1 (collection).
+- `qa2` fields on `/c/new`: the test read the input before hydration; it now waits for it.
 
-## Next step
-- Read the full E2E result; heal or report. Then the owner checks on a real iPhone/iPad and decides on a PR.
+## Next task (investigated, NOT approved: spec and owner "yes" first)
+Owner asked on 2026-12-23: review the delete illustrations, the keyboard on small screens, and no bottom
+sheets on large screens (panels and components adapted to each screen type).
+- `DangerScreen.svelte`: picture overlaps the title at 320x568 and title, text and buttons at 844x390;
+  on desktop the picture floats far from the text. Trash and search are still line art.
+- Keyboard (simulated by a shorter viewport): the main button is cut in `/add` and `/c/new` at 390px,
+  in Edit video at 320px, and in all three in landscape. Real iOS keyboard: NOT RUN.
+- `Sheet.svelte`: all four sheets are bottom-anchored at 834px and 1440px. `CreateMenu` is already a popover.
+- Conflict to record once approved: "same layout everywhere" (AGENTS.md section 4, DESIGN.md, OWNER_DECISIONS 2026-11-19).
 
 ## Also open
 Observability env vars; physical tests; Render `/healthz` and `CLIENT_IP_HEADER`; app icon;
