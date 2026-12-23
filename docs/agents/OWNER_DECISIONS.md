@@ -26,3 +26,6 @@ A video platform with no uploads: everything through links (Reels, Shorts, long 
 
 ## 2026-11-19 — Working style
 The project follows agent-kit (https://github.com/lucasouzadev/agent-kit-skill): mandatory track, approval gate, decisions through AskUserQuestion, replies in pt-BR.
+
+## 2026-12-23 — Delete screens, keyboard, large screens
+Delete screens must not overlap on any size; they stay full-screen orange. Trash = card falling into a filled black bin; search = filled magnifier over two cards. On small screens the keyboard never hides the field or the main button. On large screens (both sides >= 600px) Mais and Mover are menus beside the button and Organizar and Editar vídeo are centered panels; phones keep the bottom sheet.
