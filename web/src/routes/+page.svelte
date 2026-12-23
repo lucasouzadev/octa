@@ -480,6 +480,7 @@
 	open={organizeOpen}
 	{mode}
 	canOrder={(cards?.length ?? 0) >= 2}
+	dataOnly={videos?.length === 0 && collections?.length === 0}
 	onmode={chooseMode}
 	onreorder={startReorder}
 	onexport={doExport}
@@ -863,6 +864,25 @@
 
 	.pill {
 		gap: var(--space-2);
+	}
+
+	/* The empty Library: everything on the middle axis, both actions on one row down to 320px. */
+	.empty:not(.small) {
+		align-items: center;
+		padding-inline: 0;
+		text-align: center;
+	}
+
+	.empty .actions {
+		flex-wrap: nowrap;
+		justify-content: center;
+		gap: var(--space-2);
+	}
+
+	.empty .actions .pill {
+		padding-inline: var(--space-3);
+		font-size: var(--size-meta);
+		white-space: nowrap;
 	}
 
 	.pill.ghost {

@@ -1,6 +1,7 @@
 <script lang="ts">
-	// Line-art illustrations for empty states: one stroke, currentColor, no fills,
-	// so they sit on the light Library and the dark Collection alike.
+	// Illustrations for empty states. Library and collection are filled cards (a fan of three, a
+	// single one); search and trash are line art, one stroke. The main shape is currentColor and
+	// its play mark takes the screen color, so they sit on light and dark screens alike.
 	let { kind, size = 168 }: { kind: 'library' | 'collection' | 'search' | 'trash'; size?: number } = $props();
 </script>
 
@@ -18,25 +19,21 @@
 	focusable="false"
 	data-kind={kind}
 >
-	<!-- One system: a 16:9 screen with a play mark. Each scene keeps every shape apart,
-	     nothing crosses nothing, and a single idea carries the meaning. -->
+	<!-- One system: a 16:9 screen with a play mark, and a single idea carries the meaning. -->
 	{#if kind === 'library'}
-		<!-- A screen on a stand, waiting; a link floats beside it. -->
-		<rect x="14" y="22" width="118" height="74" rx="10" />
-		<path d="M62 44 V74 L88 59 Z" />
-		<path d="M73 96 V112 M52 114 H94" />
-		<!-- link: two capsules at an angle, joined -->
-		<g transform="translate(166 58) rotate(-45)">
-			<rect x="-22" y="-8" width="26" height="16" rx="8" />
-			<rect x="-4" y="-8" width="26" height="16" rx="8" />
+		<!-- A fan of three cards, the front one ready to play. -->
+		<g transform="translate(100 117) scale(0.85)" stroke="none">
+			<rect data-part="card" x="-78" y="-112" width="156" height="104" rx="16" fill="#d9d9d9" transform="rotate(-17)" />
+			<rect data-part="card" x="-78" y="-112" width="156" height="104" rx="16" fill="#9a9a9a" transform="rotate(13)" />
+			<rect data-part="card" x="-90" y="-100" width="180" height="120" rx="18" fill="currentColor" />
+			<path d="M-16 -60l34 20l-34 20z" fill="var(--color-bg-light)" />
 		</g>
-		<path d="M166 22 V32 M186 30 L179 37 M146 30 L153 37" />
 	{:else if kind === 'collection'}
-		<!-- A folder, empty, with a dashed screen about to go in. -->
-		<rect x="58" y="12" width="84" height="48" rx="8" stroke-dasharray="3 7" />
-		<path d="M92 26 V46 L108 36 Z" stroke-dasharray="3 5" />
-		<path d="M100 66 V74 M95 70 L100 75 L105 70" />
-		<path d="M24 86 a8 8 0 0 1 8 -8 H70 l10 11 H168 a8 8 0 0 1 8 8 V120 a8 8 0 0 1 -8 8 H32 a8 8 0 0 1 -8 -8 Z" />
+		<!-- One card alone: nothing stacked behind it yet. -->
+		<g transform="translate(100 104) scale(0.85)" stroke="none">
+			<rect data-part="card" x="-90" y="-100" width="180" height="120" rx="18" fill="currentColor" />
+			<path d="M-16 -60l34 20l-34 20z" fill="var(--color-bg-dark)" />
+		</g>
 	{:else if kind === 'trash'}
 		<!-- A hand lets go of a player; it drops into a trash can. Dashed line = the throw. -->
 		<g transform="translate(-4 14) rotate(38 40 100)">

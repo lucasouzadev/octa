@@ -6,24 +6,28 @@ the library shows a stacked-cards drawing and the empty collection a single card
 empty library shows only Data (import/export).
 
 ## Approved (owner, 2026-12-23)
-- Direction "A, leque" (stacked cards, filled shapes).
-- Empty library: the Organize button stays; the sheet shows only Data.
-- Plan "Sim": failing E2E first; edit Illustration.svelte, both screens, OrganizeSheet, DESIGN.md;
-  run tests; push the branch. Search and trash drawings unchanged. No PR, merge or deploy.
+- Direction "A, leque" (stacked cards, filled shapes). Search and trash drawings unchanged.
+- Empty library: the Organize button stays (only way to restore a backup); the sheet shows only Data.
+- Edits, tests, commit and push of the branch. No PR, merge or deploy.
 
 ## State
-- Branch `claude/vigilant-lovelace-oxatxr`; no PR; CI N/A (runs only on main/PR).
+- Implementation: done on `claude/vigilant-lovelace-oxatxr`. Files: `lib/ui/Illustration.svelte`,
+  `lib/ui/OrganizeSheet.svelte` (`dataOnly`), `routes/+page.svelte`, `routes/c/[id]/+page.svelte`,
+  `routes/backup.e2e.ts`, `routes/empty-states.e2e.ts`, `docs/design/DESIGN.md`.
+- Merge: no PR. Production: not deployed. Branch CI: N/A (runs only on main/PR).
+- PASS: `pnpm check` (0 errors), `pnpm test` (380/380).
+- PASS: E2E empty-states, organize, organize-pages, backup, qa4, qa5, tilt, first-visit, search
+  (232 passed, 14 skipped), run before the 320px margin fix below.
+- Full E2E suite, with the margin fix: IN PROGRESS at commit time; not a PASS until its result is recorded.
+- Real iPhone/iPad: NOT RUN.
+
+## Fix round
+- Empty collection at 320px: buttons were 7px from the edge (found in a screenshot; the spec only checked
+  overflow). Tighter pills below 360px; the spec now requires 16px margins.
+
+## Next step
+- Read the full E2E result; heal or report. Then the owner checks on a real iPhone/iPad and decides on a PR.
 
 ## Also open
 Observability env vars; physical tests; Render `/healthz` and `CLIENT_IP_HEADER`; app icon;
 "Continuar assistindo" card; `VITE_API_BASE` previews; flaky tests; fixed fixture dates; `docs/STATUS.md` stale.
-
-## Next step (2026-12-23)
-- `web/src/routes/empty-states.e2e.ts` written; before implementation: 15/15 FAIL (expected). Not re-run since.
-- Fix first, in that test: line 10 assertion label uses `innerText()` (may throw on SVG; use `String(item)`);
-  line 42 "exemplo" is a link, not a button.
-- No production code edited yet. Then: `lib/ui/Illustration.svelte`, `routes/+page.svelte`, `routes/c/[id]/+page.svelte`,
-  `lib/ui/OrganizeSheet.svelte` (prop `dataOnly`), `docs/design/DESIGN.md` (lines 83, 99),
-  `routes/backup.e2e.ts` helper (click the Dados tab only if present).
-- Verify: E2E empty-states, organize, organize-pages, backup, qa4, qa5, tilt, first-visit, search; `pnpm check`;
-  `pnpm test`; full E2E; screenshots to the owner.

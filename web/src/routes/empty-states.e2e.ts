@@ -7,7 +7,7 @@ async function expectCentered(page: Page, items: Locator[]) {
 	const middle = page.viewportSize()!.width / 2;
 	for (const item of items) {
 		const box = (await item.boundingBox())!;
-		expect(Math.abs(box.x + box.width / 2 - middle), await item.innerText()).toBeLessThan(2);
+		expect(Math.abs(box.x + box.width / 2 - middle), String(item)).toBeLessThan(2);
 	}
 }
 
@@ -18,7 +18,8 @@ async function expectSideBySide(page: Page, actions: Locator) {
 	];
 	expect(Math.abs(first.y - second.y), 'same row').toBeLessThan(2);
 	expect(first.x + first.width).toBeLessThanOrEqual(second.x);
-	expect(second.x + second.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+	expect(first.x, 'left margin').toBeGreaterThanOrEqual(16);
+	expect(second.x + second.width, 'right margin').toBeLessThanOrEqual(page.viewportSize()!.width - 16);
 	const overflow = await page.evaluate(
 		() => document.documentElement.scrollWidth - document.documentElement.clientWidth
 	);
@@ -39,7 +40,7 @@ for (const width of [320, 390]) {
 			empty.getByRole('heading'),
 			empty.locator('[data-kind="library"]'),
 			empty.locator('.actions'),
-			empty.getByRole('button', { name: /exemplo/ })
+			empty.getByRole('link', { name: /exemplo/ })
 		]);
 		await expectSideBySide(page, empty.locator('.actions > *'));
 	});
@@ -54,6 +55,7 @@ for (const width of [320, 390]) {
 			state.locator('[data-kind="collection"]'),
 			state.locator('.actions')
 		]);
+		await expectSideBySide(page, state.locator('.actions > *'));
 	});
 }
 
