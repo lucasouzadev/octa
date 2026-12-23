@@ -1,3 +1,19 @@
+<script module lang="ts">
+	// The last control pressed outside a sheet: a menu opens beside it and focus returns to it.
+	// Safari does not focus a clicked button, so document.activeElement is not enough.
+	let pressed: HTMLElement | null = null;
+	if (typeof window !== 'undefined') {
+		window.addEventListener(
+			'click',
+			(e) => {
+				const control = (e.target as Element).closest<HTMLElement>('button, a');
+				if (control && !control.closest('dialog')) pressed = control;
+			},
+			true
+		);
+	}
+</script>
+
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { dragOffset, shouldDismiss } from '#lib/sheet.ts';
@@ -5,12 +21,13 @@
 	// THE bottom sheet. Every sheet in the app uses this (sheet-rule.spec.ts enforces it):
 	// handle, slide-up open, slide-down close, drag the handle or title down to close,
 	// rubber band when pulled up, Esc and backdrop tap. Built on <dialog> for the focus
-	// trap and the inert background.
+	// trap and the inert background. On large screens `large` turns it into a menu or a panel.
 	let {
 		open,
 		title,
 		onclose,
 		crown,
+		large,
 		children
 	}: {
 		open: boolean;
@@ -19,7 +36,23 @@
 		/** Optional preview that sits on the top edge, half above the sheet (decoration only). */
 		crown?: Snippet;
 		children: Snippet;
+		/** On large screens: a menu beside the control that opened it, or a centered panel. */
+		large?: 'menu' | 'panel';
 	} = $props();
+
+	const LARGE = '(min-width: 600px) and (min-height: 600px)';
+	const GAP = 8;
+	let wide = $state(false);
+	const variant = $derived(large && wide ? large : 'sheet');
+	let opener: HTMLElement | null = null;
+
+	$effect(() => {
+		const query = matchMedia(LARGE);
+		const read = () => (wide = query.matches);
+		read();
+		query.addEventListener('change', read);
+		return () => query.removeEventListener('change', read);
+	});
 
 	let dialog = $state<HTMLDialogElement>();
 	let panel = $state<HTMLElement>();
@@ -34,7 +67,10 @@
 	function show() {
 		clearTimeout(timer);
 		if (!dialog) return;
-		if (!dialog.open) dialog.showModal();
+		if (!dialog.open) {
+			opener = pressed;
+			dialog.showModal();
+		}
 		offset = 0;
 		panel?.focus({ preventScroll: true });
 		// Two frames so the browser paints the closed pose first and the slide can run.
@@ -51,6 +87,7 @@
 			() => {
 				dialog?.close();
 				phase = 'closed';
+				if (variant !== 'sheet' && opener?.isConnected) opener.focus({ preventScroll: true });
 				if (notify) onclose();
 			},
 			reduced() ? 0 : CLOSE_MS
@@ -61,6 +98,27 @@
 		if (!dialog) return;
 		if (open) show();
 		else hide(false);
+	});
+
+	// The menu sits under its button, or above it when there is no room below.
+	$effect(() => {
+		if (!open || variant !== 'menu' || !dialog || !panel) return;
+		const node = dialog;
+		const content = panel;
+		const place = () => {
+			const anchor = opener?.getBoundingClientRect();
+			if (!anchor) return;
+			const width = node.offsetWidth;
+			const height = content.offsetHeight;
+			const below = anchor.bottom + GAP;
+			const top = below + height <= innerHeight - GAP ? below : anchor.top - GAP - height;
+			const left = Math.min(anchor.right - width, innerWidth - width - GAP);
+			node.style.setProperty('--menu-top', `${Math.max(GAP, top)}px`);
+			node.style.setProperty('--menu-left', `${Math.max(GAP, left)}px`);
+		};
+		place();
+		addEventListener('resize', place);
+		return () => removeEventListener('resize', place);
 	});
 
 	// iOS keeps the page size when the keyboard opens: follow the visible area instead.
@@ -88,7 +146,7 @@
 	let velocity = 0;
 
 	function down(e: PointerEvent) {
-		if (e.button !== 0 || phase !== 'open') return;
+		if (e.button !== 0 || phase !== 'open' || variant !== 'sheet') return;
 		(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
 		dragging = true;
 		startY = lastY = e.clientY;
@@ -118,6 +176,7 @@
 	bind:this={dialog}
 	class="sheet on-dark"
 	data-state={phase}
+	data-variant={variant}
 	aria-label={title}
 	oncancel={(e) => {
 		e.preventDefault();
@@ -243,7 +302,62 @@
 		gap: var(--space-3);
 	}
 
+	/* Large screens: no slide and no drag, the surface fades in where it belongs. */
+	.sheet[data-variant='panel'] {
+		margin: auto;
+		bottom: var(--covered, 0px);
+		width: min(480px, calc(100% - var(--space-6) * 2));
+	}
+
+	.sheet[data-variant='menu'] {
+		position: fixed;
+		inset: var(--menu-top, 0px) auto auto var(--menu-left, 0px);
+		margin: 0;
+		width: 320px;
+	}
+
+	.sheet:not([data-variant='sheet']) .rise {
+		transform: scale(0.96);
+		opacity: 0;
+		transition:
+			transform 160ms ease-out,
+			opacity 160ms ease-out;
+	}
+
+	.sheet:not([data-variant='sheet'])[data-state='open'] .rise {
+		transform: none;
+		opacity: 1;
+	}
+
+	.sheet:not([data-variant='sheet']) .panel {
+		border-radius: var(--radius-card);
+		padding-bottom: var(--space-5);
+	}
+
+	.sheet:not([data-variant='sheet']) .grab {
+		touch-action: auto;
+		cursor: default;
+		padding-top: var(--space-5);
+	}
+
+	.sheet:not([data-variant='sheet']) .handle {
+		display: none;
+	}
+
+	.sheet[data-variant='menu'][data-state='open']::backdrop {
+		background: rgb(0 0 0 / 0.2);
+	}
+
+	.sheet[data-variant='menu'] .crown {
+		display: none;
+	}
+
+	.sheet[data-variant='menu'] .panel.crowned {
+		padding-top: 0;
+	}
+
 	@media (prefers-reduced-motion: reduce) {
+		.sheet:not([data-variant='sheet']) .rise,
 		.sheet::backdrop,
 		.rise {
 			transition: none;

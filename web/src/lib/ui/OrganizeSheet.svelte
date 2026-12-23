@@ -51,7 +51,7 @@
 	}
 </script>
 
-<Sheet {open} title="Organizar" {onclose}>
+<Sheet large="panel" {open} title="Organizar" {onclose}>
 	{#if !dataOnly}
 		<div class="tabs" role="tablist" aria-label="Páginas">
 			<button class="tab" type="button" role="tab" id="org-tab-organize" aria-selected={page === 'organize'} aria-controls="org-page" onclick={() => (page = 'organize')}>Organizar</button>

@@ -57,7 +57,7 @@
 	}
 </script>
 
-<Sheet open={video !== null} title="Editar vídeo" {onclose}>
+<Sheet large="panel" open={video !== null} title="Editar vídeo" {onclose}>
 	{#if video}
 		<form use:keepInView onsubmit={save} novalidate>
 			<label for="edit-title">Título</label>
