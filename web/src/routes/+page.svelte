@@ -336,8 +336,8 @@
 			</div>
 			<div class="side end">
 				{#if videos}
-					<button class="icon-button" type="button" onclick={() => (organizeOpen = true)} aria-label="Organizar">
-						<Icon name="sort" />
+					<button class="icon-button" type="button" onclick={() => (organizeOpen = true)} aria-label={cards && cards.length >= 2 ? 'Organizar' : 'Dados'}>
+						<Icon name={cards && cards.length >= 2 ? 'sort' : 'data'} />
 					</button>
 					{#if videos.length > 0}<CreateMenu />{/if}
 				{:else}
@@ -479,8 +479,7 @@
 <OrganizeSheet
 	open={organizeOpen}
 	{mode}
-	canOrder={(cards?.length ?? 0) >= 2}
-	dataOnly={videos?.length === 0 && collections?.length === 0}
+	dataOnly={(cards?.length ?? 0) < 2}
 	onmode={chooseMode}
 	onreorder={startReorder}
 	onexport={doExport}
@@ -877,13 +876,15 @@
 		text-align: center;
 	}
 
-	.empty .actions {
+	.empty .actions,
+	.after-list {
 		flex-wrap: nowrap;
 		justify-content: center;
 		gap: var(--space-2);
 	}
 
-	.empty .actions .pill {
+	.empty .actions .pill,
+	.after-list .pill {
 		padding-inline: var(--space-3);
 		font-size: var(--size-meta);
 		white-space: nowrap;
