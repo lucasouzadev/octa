@@ -1,24 +1,30 @@
-# Handoff — delete screens, keyboard, large-screen menus, 2026-12-23
+# Handoff — iPhone feedback (4 items), 2026-12-27
 
-## Goal
-Spec: `docs/specs/2026-12-23-delete-keyboard-large-screens.md` (its "done when" list is the acceptance).
+## Goal (done when)
+1. Home with a collection and no video: both actions in one centered row, down to 320px.
+2. "Editar" is hidden on empty Todos/Favoritos.
+3. With fewer than 2 orderable cards the header button is "Dados" (backup only, no tabs); else "Organizar".
+4. Banners close with an X button and a swipe up.
 
-## Approved (owner, 2026-12-23: "Sim, tudo")
-- Delete screens, keyboard on small screens, menus and panels on large screens, project rules, tests,
-  commit and push of the branch. No PR, merge or deploy.
-- Large screens: More and Move are menus beside the button; Organize and Edit video are centered panels.
-  Phones (landscape included) keep the sheet. Delete stays full-screen orange everywhere.
-- Drawings: trash = card falling into a filled bin; search = magnifier over two cards.
-  This replaces "search and trash drawings unchanged".
-- Earlier task (empty states, `3600fa5`): done; library fan and Organize on the empty library stay.
+## Approved (owner, 2026-12-27: "Sim")
+- The 4 items; test first; commit and push of the branch. No PR, merge or deploy.
+- Choices: button becomes "Dados"; banner closes with X and swipe.
 
 ## State
-- Slices 1-4 done (delete screens and drawings, keyboard, large-screen menus and panels, rules).
-- Check PASS, unit 381/381, full E2E 815 passed / 55 skipped by project (2026-12-23, `cedb480`).
-- `qa1` R1.3 and `qa3` R3.9 now run at phone size: they test the bottom sheet and its crown, which the large-screen menu does not use.
-- Owner chose (2026-12-23): the large-screen Move menu shows the video preview inside it. Done.
-- Merge: no PR. Production: not deployed. Branch CI: N/A (runs only on main/PR).
-- Real iPhone/iPad keyboard: NOT RUN.
+- Implementation: done, pushed on `claude/vigilant-lovelace-oxatxr` (`31a4d90`, `d6d7aea`, plus this handoff commit).
+- Evidence: `qa8-feedback` failed 5/5 on phone before the code, then 15/15 on all projects; `pnpm check` 0 errors;
+  `pnpm test` 381/381; full E2E 828 passed, 2 failed (old "Organizar" label in `large-screens`), 55 skipped;
+  after the fix `large-screens` 11 passed, 7 skipped. Full suite not rerun after that one test edit.
+- Screenshots (phone 320px, desktop) opened and read.
+- Merge: not requested. Production: NOT RUN. QA on real iPhone/iPad: NOT RUN.
+
+## Notes
+- "Todos" counts as a card: one collection plus saved videos is 2 cards, so the button is "Organizar".
+- The banner now takes taps and covers the header button while visible.
+- Previous task merged: PR #50, main `bec4caa`.
+
+## Next step
+Owner tests on the iPhone and decides about PR and merge.
 
 ## Also open
 Observability env vars; physical tests; Render `/healthz` and `CLIENT_IP_HEADER`; app icon;

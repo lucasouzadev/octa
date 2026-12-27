@@ -95,13 +95,13 @@ test.describe('large screens', () => {
 		expect(p.y + p.height).toBeLessThanOrEqual(page.viewportSize()!.height);
 	});
 
-	test('Organize is a centered panel; Esc closes and focus returns', async ({ page }) => {
+	test('Dados is a centered panel; Esc closes and focus returns', async ({ page }) => {
 		await page.goto('/');
-		await page.getByRole('button', { name: 'Organizar' }).click();
-		await centered(page, 'Organizar');
+		await page.getByRole('button', { name: 'Dados' }).click();
+		await centered(page, 'Dados');
 		await page.keyboard.press('Escape');
-		await expect(page.getByRole('dialog', { name: 'Organizar' })).toBeHidden();
-		await expect(page.getByRole('button', { name: 'Organizar' })).toBeFocused();
+		await expect(page.getByRole('dialog', { name: 'Dados' })).toBeHidden();
+		await expect(page.getByRole('button', { name: 'Dados' })).toBeFocused();
 	});
 
 	test('Edit video is a centered panel; focus returns to More', async ({ page }) => {

@@ -339,7 +339,7 @@
 <main class="collection" class:on-dark={scope !== FAVORITES} class:on-favorite={scope === FAVORITES}>
 	<header>
 		<a class="icon-button" href="/" aria-label="Voltar"><Icon name="back" /></a>
-		{#if videos && !missing}
+		{#if videos && !missing && (editing || !virtual || videos.length > 0)}
 			<button class="text-button" type="button" onclick={toggleEdit} aria-pressed={editing}>
 				{editing ? 'Concluído' : 'Editar'}
 			</button>

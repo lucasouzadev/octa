@@ -1,13 +1,31 @@
 <script lang="ts">
 	import { toast } from '#lib/toast.svelte.ts';
+	import Icon from '#lib/ui/Icon.svelte';
+
+	const SWIPE_PX = 24;
+	let startY: number | null = null;
+
+	function down(e: PointerEvent & { currentTarget: HTMLDivElement }) {
+		// Capturing on a button would swallow its click.
+		if ((e.target as Element).closest('button')) return;
+		startY = e.clientY;
+		e.currentTarget.setPointerCapture(e.pointerId);
+	}
+
+	function up(e: PointerEvent) {
+		if (startY !== null && startY - e.clientY > SWIPE_PX) toast.clear();
+		startY = null;
+	}
 </script>
 
-<!-- Always mounted so screen readers pick the text up when it changes. Takes a tap only while it carries a button. -->
-<div class="box banner" class:shown={toast.text !== ''} class:tappable={toast.action !== undefined}>
+<!-- Always mounted so screen readers pick the text up when it changes. Closes with its X or a swipe up. -->
+<!-- svelte-ignore a11y_no_static_element_interactions -- the swipe is a shortcut; the X button is the accessible way -->
+<div class="box banner" class:shown={toast.text !== ''} onpointerdown={down} onpointerup={up} onpointercancel={() => (startY = null)}>
 	<p class="toast" class:shown={toast.text !== ''} role="status" aria-live="polite">{toast.text}</p>
 	{#if toast.action}
 		<button type="button" class="act" onclick={() => toast.act()}>{toast.action.label}</button>
 	{/if}
+	<button type="button" class="close" aria-label="Fechar aviso" onclick={() => toast.clear()}><Icon name="close" size={18} /></button>
 </div>
 
 <style>
@@ -34,6 +52,9 @@
 		font-weight: 600;
 		text-align: left;
 		pointer-events: none;
+		/* The swipe belongs to the banner, not to the page scroll. */
+		touch-action: none;
+		user-select: none;
 		opacity: 0;
 		visibility: hidden;
 		translate: 0 -24px;
@@ -43,12 +64,28 @@
 			visibility 0s linear 180ms;
 	}
 
-	.box.tappable.shown {
+	.box.shown {
 		pointer-events: auto;
 	}
 
 	.toast {
+		flex: 1;
 		margin: 0;
+	}
+
+	.close {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: var(--layout-touch-min);
+		height: var(--layout-touch-min);
+		margin: calc(var(--space-3) * -1) calc(var(--space-3) * -1) calc(var(--space-3) * -1) calc(var(--space-2) * -1);
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-pill);
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
 	}
 
 	.act {

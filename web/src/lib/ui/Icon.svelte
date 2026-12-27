@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Inline stroke icons (DESIGN §8). Decorative: the button carries the label.
-	type Name = 'search' | 'plus' | 'back' | 'close' | 'play' | 'next' | 'heart' | 'share' | 'link' | 'arrow' | 'move' | 'minus' | 'up' | 'paste' | 'folder-plus' | 'send' | 'more' | 'edit' | 'trash' | 'check' | 'eye' | 'pause' | 'expand' | 'tilt' | 'sort' | 'grip' | 'p-youtube' | 'p-shorts' | 'p-tiktok' | 'p-instagram' | 'p-file';
+	type Name = 'search' | 'plus' | 'back' | 'close' | 'play' | 'next' | 'heart' | 'share' | 'link' | 'arrow' | 'move' | 'minus' | 'up' | 'paste' | 'folder-plus' | 'send' | 'more' | 'edit' | 'trash' | 'check' | 'eye' | 'pause' | 'expand' | 'tilt' | 'sort' | 'data' | 'grip' | 'p-youtube' | 'p-shorts' | 'p-tiktok' | 'p-instagram' | 'p-file';
 	let { name, size = 20, filled = false }: { name: Name; size?: number; filled?: boolean } = $props();
 </script>
 
@@ -29,6 +29,8 @@
 		<path d="M7 4.5v13M15 4.5v13" stroke-width="3" />
 	{:else if name === 'grip'}
 		<path d="M8 5h.01M14 5h.01M8 11h.01M14 11h.01M8 17h.01M14 17h.01" stroke-width="3" />
+	{:else if name === 'data'}
+		<path d="M3 4h16v4H3zM4.5 8v10h13V8M9 12h4" />
 	{:else if name === 'sort'}
 		<path d="M3 5.5h16M3 11h11M3 16.5h6" />
 	{:else if name === 'tilt'}

@@ -61,7 +61,7 @@ for (const width of [320, 390]) {
 
 test('Organize on an empty library offers only the data actions', async ({ page }) => {
 	await page.goto('/');
-	await page.getByRole('button', { name: 'Organizar', exact: true }).click();
+	await page.getByRole('button', { name: 'Dados', exact: true }).click();
 	const sheet = page.getByRole('dialog');
 	await expect(sheet.getByRole('button', { name: /Importar/ })).toBeVisible();
 	await expect(sheet.getByRole('tab')).toHaveCount(0);

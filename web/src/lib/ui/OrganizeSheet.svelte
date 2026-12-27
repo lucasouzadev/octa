@@ -9,7 +9,6 @@
 	let {
 		open,
 		mode,
-		canOrder,
 		dataOnly = false,
 		onmode,
 		onreorder,
@@ -19,9 +18,7 @@
 	}: {
 		open: boolean;
 		mode: SortMode;
-		/** Two or more collections of the person's own: fewer have nothing to order. */
-		canOrder: boolean;
-		/** Empty library: nothing to organize, so only the data actions, without tabs. */
+		/** Fewer than two screens: nothing to order, so only the data actions, without tabs. */
 		dataOnly?: boolean;
 		onmode: (mode: SortMode) => void;
 		onreorder: () => void;
@@ -51,7 +48,7 @@
 	}
 </script>
 
-<Sheet large="panel" {open} title="Organizar" {onclose}>
+<Sheet large="panel" {open} title={dataOnly ? 'Dados' : 'Organizar'} {onclose}>
 	{#if !dataOnly}
 		<div class="tabs" role="tablist" aria-label="Páginas">
 			<button class="tab" type="button" role="tab" id="org-tab-organize" aria-selected={page === 'organize'} aria-controls="org-page" onclick={() => (page = 'organize')}>Organizar</button>
@@ -65,18 +62,14 @@
 		aria-labelledby={dataOnly ? undefined : page === 'organize' ? 'org-tab-organize' : 'org-tab-data'}
 	>
 		{#if page === 'organize' && !dataOnly}
-			{#if canOrder}
-				<div class="group" role="radiogroup" aria-label="Ordenar coleções por">
-					{#each SORT_MODES as m (m.mode)}
-						<button class="option" type="button" role="radio" aria-checked={mode === m.mode} onclick={() => onmode(m.mode)}>
-							{m.label}
-						</button>
-					{/each}
-				</div>
-				<button class="option solid" type="button" onclick={onreorder}>Reordenar coleções</button>
-			{:else}
-				<p class="note">Precisa de pelo menos duas telas para ordenar.</p>
-			{/if}
+			<div class="group" role="radiogroup" aria-label="Ordenar coleções por">
+				{#each SORT_MODES as m (m.mode)}
+					<button class="option" type="button" role="radio" aria-checked={mode === m.mode} onclick={() => onmode(m.mode)}>
+						{m.label}
+					</button>
+				{/each}
+			</div>
+			<button class="option solid" type="button" onclick={onreorder}>Reordenar coleções</button>
 		{:else}
 			<button class="option" type="button" onclick={onexport}>Exportar biblioteca</button>
 			<button class="option" type="button" onclick={() => picker?.click()}>Importar arquivo</button>

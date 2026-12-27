@@ -396,7 +396,7 @@ test.describe('R3.8 every action in the sheets answers with a short notice', () 
 		await expect(toast(page)).toHaveText('Coleção excluída');
 	});
 
-	test('the notice drops from the top like an in-app banner, inside the screen, and never takes a tap', async ({ page }) => {
+	test('the notice drops from the top like an in-app banner, inside the screen, and can be closed', async ({ page }) => {
 		await seed(page);
 		await page.getByRole('button', { name: 'Mais ações' }).click();
 		await page.getByRole('button', { name: 'Marcar como assistido' }).click();
@@ -413,7 +413,7 @@ test.describe('R3.8 every action in the sheets answers with a short notice', () 
 		// R5.4: the banner (the notice's box) is centred on the screen.
 		const banner = await box(page.locator('.banner.shown'));
 		expect(Math.abs(banner.x + banner.width / 2 - vp.width / 2)).toBeLessThanOrEqual(2);
-		await expect(page.locator('.banner.shown')).toHaveCSS('pointer-events', 'none');
+		await expect(page.getByRole('button', { name: 'Fechar aviso' })).toBeVisible();
 	});
 });
 

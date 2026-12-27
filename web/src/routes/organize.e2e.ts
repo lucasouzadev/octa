@@ -56,7 +56,9 @@ test.describe('R5 organize the Library', () => {
 
 	test('with a single card there is nothing to sort', async ({ page }) => {
 		await seed(page, []);
-		await openSheet(page);
+		await expect(organize(page)).toHaveCount(0);
+		await page.getByRole('button', { name: 'Dados', exact: true }).click();
+		await expect(page.locator('dialog.sheet[data-state="open"]')).toBeVisible();
 		await expect(page.getByRole('button', { name: 'Reordenar coleções' })).toHaveCount(0);
 		await expect(page.getByRole('radiogroup')).toHaveCount(0);
 	});

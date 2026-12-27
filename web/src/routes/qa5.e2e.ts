@@ -29,8 +29,7 @@ test.describe('R5.3 the motion permission is remembered', () => {
 		await iosAsks(page);
 		await seed(page);
 		await page.goto('/');
-		await page.getByRole('button', { name: 'Organizar', exact: true }).click();
-		await page.getByRole('tab', { name: 'Dados', exact: true }).click();
+		await page.getByRole('button', { name: 'Dados', exact: true }).click();
 		await page.getByRole('switch', { name: 'Mover com o celular' }).click();
 		await expect(page.getByRole('switch', { name: 'Mover com o celular' })).toHaveAttribute('aria-checked', 'true');
 		expect(await asked(page)).toBe(1);
@@ -55,8 +54,7 @@ test.describe('R5.4 feedback is a banner at the top, not a pill', () => {
 	test('the notice spans the screen width, hugs the top and is not rounded like a pill', async ({ page }) => {
 		await seed(page);
 		await page.goto('/');
-		await page.getByRole('button', { name: 'Organizar', exact: true }).click();
-		await page.getByRole('tab', { name: 'Dados', exact: true }).click();
+		await page.getByRole('button', { name: 'Dados', exact: true }).click();
 		await page.getByLabel('Arquivo da biblioteca').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('not json') });
 		const note = page.locator('.banner.shown');
 		await expect(note).toBeVisible();
@@ -101,7 +99,7 @@ test.describe('R5.5 the safe areas keep the screen color', () => {
 	test('opening a sheet on the Library keeps the page white behind it', async ({ page }) => {
 		await seed(page);
 		await page.goto('/');
-		await page.getByRole('button', { name: 'Organizar', exact: true }).click();
+		await page.getByRole('button', { name: 'Dados', exact: true }).click();
 		const p = await paint(page);
 		expect(p.html).toBe(rgb('#FFFFFF'));
 		expect(p.inline).toBe(rgb('#FFFFFF'));
