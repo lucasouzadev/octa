@@ -54,8 +54,7 @@ async function turnOn(page: Page) {
 const sw = (page: Page) => page.getByRole('switch', { name: 'Mover com o celular' });
 async function openSw(page: Page) {
 	if (!(await sw(page).isVisible())) {
-		await page.getByRole('button', { name: 'Organizar', exact: true }).click();
-		await page.getByRole('tab', { name: 'Dados', exact: true }).click();
+		await page.getByRole('button', { name: 'Dados', exact: true }).click();
 		await expect(sw(page)).toBeVisible();
 	}
 	return sw(page);
@@ -128,7 +127,7 @@ test.describe('R4 tilt follows the phone', () => {
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await seed(page);
 		await page.goto('/');
-		await page.getByRole('button', { name: 'Organizar', exact: true }).click();
+		await page.getByRole('button', { name: 'Dados', exact: true }).click();
 		await expect(page.locator('dialog.sheet[data-state="open"]')).toBeVisible();
 		await expect(sw(page)).toHaveCount(0);
 		await lean(page, 45, 30);

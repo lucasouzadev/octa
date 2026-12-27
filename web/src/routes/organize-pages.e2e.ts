@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { mockNetwork, paste } from './e2e-helpers';
+import { fillField, mockNetwork, paste } from './e2e-helpers';
 
 // R5.2: the "Organizar" sheet is for organizing. Exportar / Importar / "Mover com o celular"
 // live on a second page of the same sheet, "Dados". Written red first.
@@ -8,6 +8,12 @@ async function open(page: Page) {
 	await mockNetwork(page);
 	await paste(page, 'https://youtu.be/dQw4w9WgXcQ');
 	await expect(page).toHaveURL(/\/v\//);
+	await page.goto('/');
+	// Two screens (Todos and one collection): below that the sheet is only "Dados".
+	await page.goto('/c/new');
+	await fillField(page.getByLabel('Nome da coleção'), 'Receitas');
+	await page.getByRole('button', { name: 'Criar coleção' }).click();
+	await expect(page).not.toHaveURL(/c\/new/);
 	await page.goto('/');
 	await page.getByRole('button', { name: 'Organizar', exact: true }).click();
 }

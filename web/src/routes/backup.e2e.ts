@@ -14,7 +14,7 @@ async function createCollection(page: Page, name: string) {
 }
 
 async function openSheet(page: Page) {
-	await page.getByRole('button', { name: 'Organizar', exact: true }).click();
+	await page.getByRole('button', { name: /^(Organizar|Dados)$/ }).click();
 	await expect(page.locator('dialog.sheet[data-state="open"]')).toBeVisible();
 	// An empty library has no tabs: the sheet is the data page already.
 	const data = page.getByRole('tab', { name: 'Dados', exact: true });
@@ -55,7 +55,7 @@ test.describe('R6 export and import', () => {
 		await createCollection(page, 'Beta');
 		await createCollection(page, 'Alfa');
 		await page.goto('/');
-		await page.getByRole('button', { name: 'Organizar', exact: true }).click();
+		await page.getByRole('button', { name: /^(Organizar|Dados)$/ }).click();
 		await page.getByRole('radio', { name: 'A–Z' }).click();
 		await page.getByRole('button', { name: 'Reordenar coleções' }).click();
 		await expect(page.locator('dialog.sheet[open]')).toHaveCount(0);
@@ -104,10 +104,10 @@ test.describe('R6 export and import', () => {
 		await expect(toast(page)).toHaveText('Nada novo para importar');
 	});
 
-	test('the Organizar button is there on an empty library, so a first import is possible', async ({ page }) => {
+	test('the Dados button is there on an empty library, so a first import is possible', async ({ page }) => {
 		await mockNetwork(page);
 		await page.goto('/');
-		await expect(page.getByRole('button', { name: 'Organizar', exact: true })).toBeVisible();
+		await expect(page.getByRole('button', { name: 'Dados', exact: true })).toBeVisible();
 		await importText(page, file([video('a', 'dQw4w9WgXcQ'), video('b', 'abcdefghij1')], []));
 		await expect(toast(page)).toHaveText('2 vídeos importados');
 		await expect(page.locator('[data-collection="todos"]')).toBeVisible();
